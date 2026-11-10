@@ -35,8 +35,16 @@ Centre text and alerts in CustomHUD's layouts:
   "CustomHUD": {
     "NativeText": {
       "Enabled": true,
-      "Center": { "Capture": true, "File": "hud_text.vxml_c", "DurationSeconds": 5 },
-      "Alert": { "Capture": true, "File": "hud_alert.vxml_c", "DurationSeconds": 4 }
+      "Center": {
+        "Capture": true,
+        "File": "hud_text.vxml_c",
+        "DurationSeconds": 5
+      },
+      "Alert": {
+        "Capture": true,
+        "File": "hud_alert.vxml_c",
+        "DurationSeconds": 4
+      }
     }
   }
 }

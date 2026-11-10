@@ -35,7 +35,11 @@ With `Menus.InputMethod` set, the console confirms it at start: `[CustomHUD] Pla
 ### Example
 
 ```jsonc
-{ "CustomHUD": { "DefaultNavMode": "mouse" } }
+{
+  "CustomHUD": {
+    "DefaultNavMode": "mouse"
+  }
+}
 ```
 
 Players who have never run `!setnav` start in mouse mode, unless `menus.jsonc` sets `Menus.InputMethod`.

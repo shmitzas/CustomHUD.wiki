@@ -46,7 +46,11 @@ Rows per layout: the keyboard lists and the classic lists 20, the mouse list 24,
 Every keyboard menu in the classic list:
 
 ```jsonc
-{ "CustomHUD": { "Default": {} } }
+{
+  "CustomHUD": {
+    "Default": {}
+  }
+}
 ```
 
 Mouse menus that no rule matches in the classic tile grid:
@@ -58,9 +62,19 @@ Mouse menus that no rule matches in the classic tile grid:
       "File": "menu_mouse.vxml_c",
       "RowSlots": 60,
       "ShowAllRows": true,
-      "Panels": { "Body": "grid" },
-      "Row": { "PanelId": "tile_{0}", "LabelVar": "tile_{0}", "ValueVar": "tile_{0}_value", "KeyVar": null, "IconPanel": "tile_{0}_icon" },
-      "Classes": { "RowCount": "hk-tiles-{0}" }
+      "Panels": {
+        "Body": "grid"
+      },
+      "Row": {
+        "PanelId": "tile_{0}",
+        "LabelVar": "tile_{0}",
+        "ValueVar": "tile_{0}_value",
+        "KeyVar": null,
+        "IconPanel": "tile_{0}_icon"
+      },
+      "Classes": {
+        "RowCount": "hk-tiles-{0}"
+      }
     }
   }
 }
@@ -78,8 +92,13 @@ One menu in another layout, keyed by its exact id. An override applies in every 
 {
   "CustomHUD": {
     "Overrides": {
-      "mixscrims.team-pick": { "File": "menu_teampick.vxml_c", "RowSlots": 10 },
-      "shopcore.buy.items": { "File": "menu_shop.vxml_c" }
+      "mixscrims.team-pick": {
+        "File": "menu_teampick.vxml_c",
+        "RowSlots": 10
+      },
+      "shopcore.buy.items": {
+        "File": "menu_shop.vxml_c"
+      }
     }
   }
 }
