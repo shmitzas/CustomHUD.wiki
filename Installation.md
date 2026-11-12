@@ -36,7 +36,7 @@ To try it on one plugin first, put `Renderer` in that menu's own section of `men
 |------|------|
 | Plugin | `addons/swiftlys2/plugins/CustomHUD/` |
 | Config | `addons/swiftlys2/configs/plugins/CustomHUD/config.jsonc`, created on first start |
-| Renderer, keys and page size | `addons/swiftlys2/configs/menus/menus.jsonc`, SwiftlyS2's |
+| Renderer and keys, and by default the starting mode and page size | `addons/swiftlys2/configs/menus/menus.jsonc`, SwiftlyS2's |
 | Translations | `addons/swiftlys2/plugins/CustomHUD/resources/translations/` |
 | Panels API contract | `addons/swiftlys2/plugins/CustomHUD/resources/exports/CustomHUD.Contract.dll` |
 | Layouts | The CustomHUD Workshop addon, on each player's game |

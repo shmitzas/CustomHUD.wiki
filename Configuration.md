@@ -1,16 +1,17 @@
 # Configuration
 
-`config.jsonc` (in `addons/swiftlys2/configs/plugins/CustomHUD/`) holds every CustomHUD setting, under a `"CustomHUD"` section. It is created on first start.
+`config.jsonc` (in `addons/swiftlys2/configs/plugins/CustomHUD/`) holds every CustomHUD setting, under a `"CustomHUD"` section. CustomHUD writes it on first start, with a comment over each setting.
 
 | File | Holds |
 |------|-------|
 | `config.jsonc` | The settings on this page |
-| SwiftlyS2's `configs/menus/menus.jsonc` | The renderer, players' starting mode, page size and keys — [Navigation](Navigation) |
+| SwiftlyS2's `configs/menus/menus.jsonc` | The renderer and the keys, and while `MenuConfig` is `"swiftlys2"` the starting mode and page size — [Navigation](Navigation) |
 | `resources/translations/<language>.jsonc`, in the plugin folder | Every line players read — [Translations](Translations) |
 
-- Changes apply on save, and the console logs `[CustomHUD] Config reloaded.` An open menu picks them up when it next redraws.
-- **Restart needed** for `RendererId`, and to turn `NativeText.Enabled` on.
-- Each start adds missing keys with their defaults. It never changes a value already in the file, and never adds entries inside `Hints`, `Overrides`, `MouseLayouts`, `PageViews` or `Panels`.
+- Changes apply on save, and the console logs `[CustomHUD] Config reloaded.` An open menu picks them up when it next redraws. Only `RendererId` needs a restart.
+- A value CustomHUD cannot use is logged at start and on save, `[CustomHUD] config.jsonc: …`, naming what applies instead.
+- A value of the wrong type, such as `"MaxVisibleLines": "five"`, is logged as `config.jsonc could not be read`, and the settings in use stay until you fix it.
+- Each start adds the settings a newer CustomHUD brings, with their defaults. It never changes a value already in the file.
 
 ---
 
@@ -19,82 +20,67 @@
 ```jsonc
 {
   "CustomHUD": {
-    "RendererId": "customhud.panorama",
-    "DetailedLogging": false,
+    // Where players' starting navigation mode and the menu page size come from:
+    // "swiftlys2" = Menus.InputMethod and MenuLayout.MaxVisibleLines in configs/menus/menus.jsonc,
+    // "customhud" = DefaultNavMode and MaxVisibleLines below.
+    "MenuConfig": "swiftlys2",
+    // The mode players start in until they run !setnav: "buttons", "wasd", "numbers" or "mouse".
+    // Used with "MenuConfig": "customhud".
     "DefaultNavMode": "buttons",
-    "Hints": {},
-    "LayoutRoot": "panorama/layout/custom_game/customhud/",
-    "Default": null,
-    "Wasd": null,
-    "Buttons": null,
-    "Numbers": null,
-    "Mouse": null,
-    "Overrides": {},
-    "MouseLayouts": {},
-    "PageViews": {},
-    "NativeText": {
-      "Enabled": false,
-      "Default": {
-        "Capture": false,
-        "File": "hud_text.vxml_c",
-        "ShellPanel": "shell",
-        "HiddenClass": "hidden",
-        "TextPanel": "text",
-        "TextVariable": "text",
-        "KindClass": "kind-{0}",
-        "DurationSeconds": 5,
-        "Suppress": true
+    // Lines on one page of a keyboard menu, 1-32. Used with "MenuConfig": "customhud".
+    "MaxVisibleLines": 5,
+    // The layout each plugin's menus draw in, for mouse players and for keyboard players (buttons, wasd, numbers).
+    // Names ending in _v2 are CS2's store look, the rest the first designs. Every layout: https://github.com/shmitzas/CustomHUD/wiki/Layouts
+    "Menus": {
+      "WeaponSkins": {
+        "Mouse": "menu_skins_mouse_v2",
+        "Keyboard": "menu_list_skins_v2"
       },
-      "Center": null,
-      "Alert": null,
-      "Notify": null,
-      "Chat": null,
-      "ChatEndOfRound": null,
-      "Console": null
-    },
-    "Panels": {
-      "versus": {
-        "File": "panel_versus.vxml_c",
-        "ShellPanel": "shell",
-        "HiddenClass": "hidden",
-        "VariablePanel": "shell",
-        "DurationSeconds": 0,
-        "BlankVariables": [
-          "team1",
-          "team2",
-          "score1",
-          "score2",
-          "status",
-          "detail"
-        ]
+      "ShopCore": {
+        "Mouse": "menu_locker_v2",
+        "Keyboard": "menu_list_v2"
       },
-      "ready": {
-        "File": "panel_ready.vxml_c",
-        "ShellPanel": "shell",
-        "HiddenClass": "hidden",
-        "VariablePanel": "shell",
-        "DurationSeconds": 0,
-        "BlankVariables": [
-          "title",
-          "count",
-          "state",
-          "hint"
-        ]
+      "MapChooser": {
+        "Mouse": "menu_locker_v2",
+        "Keyboard": "menu_list_v2"
       },
-      "timeout": {
-        "File": "panel_timeout.vxml_c",
-        "ShellPanel": "shell",
-        "HiddenClass": "hidden",
-        "VariablePanel": "shell",
-        "DurationSeconds": 0,
-        "BlankVariables": [
-          "title",
-          "team",
-          "timer",
-          "detail"
-        ]
+      "Ranks": {
+        "Mouse": "menu_locker_v2",
+        "Keyboard": "menu_list_v2"
+      },
+      "VIPCore": {
+        "Mouse": "menu_locker_v2",
+        "Keyboard": "menu_list_v2"
+      },
+      "Admins": {
+        "Mouse": "menu_locker_v2",
+        "Keyboard": "menu_list_v2"
+      },
+      "MixScrims": {
+        "Mouse": "menu_locker_v2",
+        "Keyboard": "menu_list_v2"
+      },
+      // Every other plugin.
+      "Other": {
+        "Mouse": "menu_list_mouse_v2",
+        "Keyboard": "menu_list_v2"
       }
-    }
+    },
+    // The game's own HUD messages: "game" leaves a kind to CS2, "hud_text" or "hud_alert" draws it in that CustomHUD layout.
+    // "hud_text_v2" and "hud_alert_v2" are the same in CS2's store look.
+    "Messages": {
+      "Center": "game",
+      "Alert": "game",
+      "Notify": "game"
+    },
+    // Layout of each panel other plugins show through CustomHUD.
+    "Panels": {
+      "Versus": "panel_versus",
+      "Ready": "panel_ready",
+      "Timeout": "panel_timeout"
+    },
+    // Log every menu frame drawn and every message captured.
+    "DetailedLogging": false
   }
 }
 ```
@@ -105,19 +91,92 @@
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `RendererId` | `"customhud.panorama"` | The renderer id `menus.jsonc` selects. Restart to apply |
-| `DetailedLogging` | `false` | Log every frame drawn, with its menu id and layout, and every captured message |
-| `DefaultNavMode` | `"buttons"` | Starting mode while `menus.jsonc` sets no `Menus.InputMethod`: `wasd`, `buttons`, `numbers` or `mouse`. Anything else is `buttons` — [Navigation](Navigation#starting-mode) |
+| `MenuConfig` | `"swiftlys2"` | Where the starting mode and the page size come from: `"swiftlys2"` SwiftlyS2's `menus.jsonc`, `"customhud"` the next two settings — [Navigation](Navigation#starting-mode) |
+| `DefaultNavMode` | `"buttons"` | Mode players start in until they run `!setnav`: `buttons`, `wasd`, `numbers` or `mouse`. With `"MenuConfig": "customhud"` only |
+| `MaxVisibleLines` | `5` | Lines on one page of a keyboard menu, `1`–`32`. With `"MenuConfig": "customhud"` only — [Pages](Navigation#pages) |
+| `Menus` | Per plugin | The layout each plugin's menus draw in — [Menus](#menus) |
+| `Messages` | `"game"` for each kind | The game's own HUD messages in CustomHUD's layouts — [Messages](#messages) |
+| `Panels` | Each panel's own | The layout each panel draws in — [Panels](#panels) |
+| `DetailedLogging` | `false` | Log every frame drawn, with its menu id, layout and the game-thread time each step took, and every captured message |
+
+---
+
+## Menus
+
+The layout each plugin's menus draw in: `Mouse` for players in `mouse` mode, `Keyboard` for `buttons`, `wasd` and `numbers`. A layout is named by its file, and names ending in `_v2` are CS2's own store look.
+
+| Plugin | `Mouse` | `Keyboard` |
+|--------|---------|------------|
+| `WeaponSkins` | `"menu_skins_mouse_v2"` | `"menu_list_skins_v2"` |
+| `ShopCore`, `MapChooser`, `Ranks`, `VIPCore`, `Admins`, `MixScrims` | `"menu_locker_v2"` | `"menu_list_v2"` |
+| `Other`, every other plugin | `"menu_list_mouse_v2"` | `"menu_list_v2"` |
+
+- `Ranks` covers Ranks_WeaponStats, Ranks_CustomCombos and Ranks_Prestige too.
+- A name that is no layout for that plugin and mode, such as a `Keyboard` of `"menu_locker_v2"`, draws the plugin's default and logs a warning.
+- Every layout, and which plugins and modes it serves: [Layouts](Layouts).
+
+### Example
+
+```jsonc
+{
+  "CustomHUD": {
+    "Menus": {
+      "ShopCore": {
+        "Mouse": "menu_list_mouse_v2"
+      },
+      "Other": {
+        "Keyboard": "menu"
+      }
+    }
+  }
+}
+```
+
+ShopCore draws in the list for mouse players too, and every other plugin's menus draw in the classic list for keyboard players.
+
+---
+
+## Messages
+
+The game's own HUD messages, which plugins send with `SendCenter`, `SendAlert` and `SendNotify`:
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `Center` | `"game"` | Centre text |
+| `Alert` | `"game"` | Alerts |
+| `Notify` | `"game"` | Notifications |
+
+`"game"` leaves a kind to the game; `"hud_text"` and `"hud_alert"` draw it in CustomHUD's layouts instead, and `"hud_text_v2"` and `"hud_alert_v2"` in CS2's own store look — [Native Text Capture](Native-Text-Capture).
+
+---
+
+## Panels
+
+The panels other plugins show through the [Panels API](API-Reference#panels).
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `Versus` | `"panel_versus"` | Two teams and their score |
+| `Ready` | `"panel_ready"` | The ready counter |
+| `Timeout` | `"panel_timeout"` | The timeout banner |
+
+Each panel ships with one layout. A layout of your own: [Layouts](Layouts#your-own-layouts).
+
+---
+
+## Settings you add yourself
+
+CustomHUD reads these but does not write them into `config.jsonc`. Add one to the `"CustomHUD"` section when you need it.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
 | `Hints` | `{}` | Footer line per mode — [Hints](#hints) |
+| `PageViews` | `{}` | Menu id or `prefix.*` → view — [Views](Supported-Plugins#views) |
+| `MenuOverrides` | `{}` | Menu id or `prefix.*` → layouts, winning over `Menus` — [Layouts](Layouts#one-menu-in-another-layout) |
+| `MenuLayouts`, `MessageLayouts`, `PanelLayouts` | `{}` | Layouts of your own, by name — [Layouts](Layouts#your-own-layouts) |
 | `LayoutRoot` | `"panorama/layout/custom_game/customhud/"` | Folder a layout `File` without a `/` is read from |
-| `Default` | `null` | Layout for the keyboard modes. `null` = the list, `{}` = the classic list — [Layouts](Layouts) |
-| `Wasd`, `Buttons`, `Numbers` | `null` | Layout for one keyboard mode. Wins over `Default` |
-| `Mouse` | `null` | Layout for mouse menus that no rule matches. `null` = the mouse list |
-| `Overrides` | `{}` | Menu id → layout — [Layouts](Layouts#overrides) |
-| `MouseLayouts` | `{}` | Menu id or `prefix.*` → layout, mouse mode only — [Layouts](Layouts#mouselayouts) |
-| `PageViews` | `{}` | Menu id or `prefix.*` → view — [Supported Plugins](Supported-Plugins#views) |
-| `NativeText` | Capture off | The game's own HUD text in CustomHUD's layouts — [NativeText](#nativetext) |
-| `Panels` | 3 panels | Panels other plugins show — [Panels](#panels) |
+| `RendererId` | `"customhud.panorama"` | The renderer id `menus.jsonc` selects. Restart to apply |
+| `Messages.Chat`, `Messages.ChatEndOfRound`, `Messages.Console` | `"game"` | More kinds of message — [Kinds](Native-Text-Capture#kinds) |
 
 ---
 
@@ -137,51 +196,3 @@ The footer line for each mode, in every language. Without an entry a hint comes 
 - An entry identical to the English default counts as unset.
 
 Example: [Navigation](Navigation#hints).
-
----
-
-## NativeText
-
-| Setting | Default | Description |
-|---------|---------|-------------|
-| `Enabled` | `false` | Master switch. Restart after turning it on |
-| `Default` | Capture off | Profile for every kind without its own. `"Capture": true` here takes over every kind, chat and console included |
-| `Center`, `Alert`, `Notify` | `null` | Profile for that kind — [Native Text Capture](Native-Text-Capture#kinds) |
-| `Chat`, `ChatEndOfRound`, `Console` | `null` | Profile for that kind. Capturing these is rarely wanted |
-
-### NativeText.Default
-
-Every kind's profile has these fields. A kind's own profile does not inherit from `Default`: a field it leaves out takes the default below, `Capture` included.
-
-| Field | Default | Description |
-|-------|---------|-------------|
-| `Capture` | `false` | Take over this kind. `false` leaves it to the game |
-| `File` | `"hud_text.vxml_c"` | Layout. `hud_alert.vxml_c` also ships |
-| `ShellPanel` | `"shell"` | The layout's root panel |
-| `HiddenClass` | `"hidden"` | Class that hides it |
-| `TextPanel` | `"text"` | Panel holding the text |
-| `TextVariable` | `"text"` | Variable holding the text |
-| `KindClass` | `"kind-{0}"` | Class naming the kind. `{0}` = `center`, `alert`, `notify`, `chat`, `chatendofround` or `console` |
-| `DurationSeconds` | `5` | Seconds on screen. `0` or less = until the next message replaces it |
-| `Suppress` | `true` | Hide the game's own message. `false` shows both |
-
----
-
-## Panels
-
-Panels other plugins show through the [Panels API](API-Reference#panels), by name. Entries merge over the three shipped panels, so list only the ones you change.
-
-| Panel | `File` |
-|-------|--------|
-| `versus` | `"panel_versus.vxml_c"` |
-| `ready` | `"panel_ready.vxml_c"` |
-| `timeout` | `"panel_timeout.vxml_c"` |
-
-| Field | Default | Description |
-|-------|---------|-------------|
-| `File` | `""` | Layout. A panel without one cannot be shown |
-| `ShellPanel` | `"shell"` | The layout's root panel. Classes go on it |
-| `HiddenClass` | `"hidden"` | Class that hides it |
-| `VariablePanel` | `"shell"` | Panel the variables are set on |
-| `DurationSeconds` | `0` | Seconds on screen when the caller gives none. `0` or less = until hidden |
-| `BlankVariables` | `[]` | Variables cleared when the panel first appears. The shipped panels list their own |

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-CustomHUD's console lines start with `[CustomHUD]`. Warnings and errors always print; [`DetailedLogging`](Configuration#customhud) adds a line for every frame drawn, naming the menu id and layout.
+CustomHUD's console lines start with `[CustomHUD]`. Warnings and errors always print; [`DetailedLogging`](Configuration#customhud) adds a line for every frame drawn, naming the menu id and layout and timing each step on the game thread.
 
 ---
 
@@ -12,8 +12,13 @@ CustomHUD's console lines start with `[CustomHUD]`. Warnings and errors always p
 | Plugin does not load | SwiftlyS2 older than 1.5.0 | Update SwiftlyS2 |
 | No `Renderer 'customhud.panorama' registered.` line | CustomHUD did not load | Check the server log for its load error |
 | Config edits ignored | Edited the wrong copy | Config lives in `addons/swiftlys2/configs/plugins/CustomHUD/` |
-| A setting change did nothing | `RendererId`, and turning `NativeText.Enabled` on, need a restart | Restart |
-| `Menus.InputMethod "…" in configs/menus/menus.jsonc is not buttons, chat, wasd, numbers or mouse` | A typo in `Menus.InputMethod` | Fix it. Until then `DefaultNavMode` applies |
+| A setting change did nothing | `RendererId` needs a restart | Restart |
+| `config.jsonc still has … from an older CustomHUD, which this version does not read.` | The file was written by a CustomHUD before layout names | Delete `config.jsonc` and restart, then set again what you had changed — [Configuration](Configuration) |
+| `NativeText captured HUD messages; it is now set per kind in Messages, …` | The old file captured messages | Set `Center`, `Alert` or `Notify` under `Messages` — [Native Text Capture](Native-Text-Capture) |
+| `config.jsonc: Menus.ShopCore.Keyboard "menu_locker_v2" is no keyboard layout for ShopCore, so it draws in "menu_list_v2".` (or another setting) | A name or value CustomHUD cannot use | Fix the setting it names — [Layouts](Layouts#menu-layouts) |
+| `config.jsonc could not be read, so the settings it held before stay in use: …` | A value of the wrong type, such as text where a number goes | Fix the value the line names |
+| `config.jsonc: DefaultNavMode and MaxVisibleLines apply only with "MenuConfig": "customhud"; …` | You changed them while `MenuConfig` is `"swiftlys2"` | Set `"MenuConfig": "customhud"`, or set the values in `menus.jsonc` — [Starting mode](Navigation#starting-mode) |
+| `Menus.InputMethod "…" in configs/menus/menus.jsonc is not buttons, chat, wasd, numbers or mouse` | A typo in `Menus.InputMethod` | Fix it. Until then players start in `buttons` mode |
 
 ---
 
@@ -23,14 +28,11 @@ CustomHUD's console lines start with `[CustomHUD]`. Warnings and errors always p
 |---------|-------|----------|
 | Menus still draw as centre-screen HTML | `menus.jsonc` does not select CustomHUD | Set `"Renderer": "customhud.panorama"` under `"Menus"` — [Installation](Installation#steps) |
 | One plugin's menus still draw as centre-screen HTML | It uses the deprecated `Core.MenusAPI`, or its menu's own section in `menus.jsonc` names another renderer | Remove that section's `Renderer`. A `Core.MenusAPI` plugin stays as it is until it moves to `Core.Menu` |
-| Nothing on screen, though `DetailedLogging` shows `applied slot=… menu=…` | The player lacks the Workshop addon, or a profile's `File` names a layout the addon does not have | Serve the addon with AddonsManager, and point `File` at a [shipped layout](Layouts#shipped-layouts) |
-| `Render failed for <menu id>.`, and the menu does not draw | A profile's `RowSlots` is outside `1`–`256`, or another fault the error names | Fix the profile |
-| Rows missing from a page | `RowSlots` is above the rows the layout has | Lower it — [Shipped layouts](Layouts#shipped-layouts) |
-| Text in the wrong places, or a layout half empty | A profile's panel or variable names do not match its layout | Use the names the layout declares |
+| Nothing on screen, though `DetailedLogging` shows `applied slot=… menu=…` | The player lacks the Workshop addon, or a layout of your own names a file the addon does not have | Serve the addon with AddonsManager, and point `File` at a [shipped file](Layouts#your-own-layouts) |
+| `Render failed for <menu id>.`, and the menu does not draw | A layout of your own has `RowSlots` outside `1`–`256`, or another fault the error names | Fix the layout |
+| Rows missing from a page | A layout of your own has `RowSlots` above the rows its file has | Lower it — [Your own layouts](Layouts#your-own-layouts) |
+| Text in the wrong places, or a layout half empty | A layout of your own names panels or variables its file does not declare | Use the names the file declares |
 | A row draws blank; log: `… threw while rendering a row past core's window; drawn blank.` | That plugin's component threw | Report it to the plugin |
-| Keyboard menus look classic; log: `config.jsonc sets "Default" (menu.vxml_c), so keyboard menus draw in it rather than the list.` | `Default` pins the classic list | Set `Default` to `null` |
-| Mouse menus look classic; log: `config.jsonc sets "Mouse" (…), so mouse menus without a layout rule draw in it rather than the list.` | `Mouse` pins a layout | Set `Mouse` to `null` |
-| `config.jsonc has a MouseOverrides section, which is no longer read.` | `MouseOverrides` is not a setting | Move your own rules to `MouseLayouts` and delete the section |
 
 ---
 
@@ -42,12 +44,12 @@ CustomHUD's console lines start with `[CustomHUD]`. Warnings and errors always p
 | Choices forgotten with Cookies installed; log: `Cookies is loaded but its contract assembly is unavailable; restart the server.` | Cookies was added while the server ran | Restart the server |
 | Choices last only until the player reconnects | The player has no SteamID, as on a LAN server | Expected |
 | Number keys do nothing | The player is not in `numbers` mode, or the keys are unbound | `!setnav numbers`, then bind the keys — [Commands](Commands#numbers-mode) |
-| **Tab** does not close the menu | `mouse` and `numbers` mode leave **Tab** alone | Click `×` or `<`, or press **9** |
+| **Tab** does not close the menu, or **E** does not select | `mouse` and `numbers` modes ignore the keys `menus.jsonc` binds — [Modes](Navigation#modes) | Click `×` or `<`, or press **9**; select by clicking or by number |
 | A menu cannot be closed | Its plugin removed the close key, as MixScrims' picks do | Expected |
 | No menu sounds | Mouse and numbers input plays none | Expected |
 | **W** and **S** walk the player while a menu is open | `wasd` mode does not freeze movement | Expected |
-| A page holds fewer rows than expected | `MenuLayout.MaxVisibleLines` in `menus.jsonc` (default `5`), the menu's own page size, or six in `numbers` mode | Raise `MaxVisibleLines` — [Pages](Navigation#pages) |
-| `Tab reached the menu router for player … although CustomHUD removed it this tick, so core closed their menu.` | SwiftlyS2 closed a mouse or numbers player's menu on **Tab** | Report it with your SwiftlyS2 version |
+| A page holds fewer rows than expected | `MaxVisibleLines` (default `5`), the menu's own page size, or six in `numbers` mode | Raise `MaxVisibleLines` where [`MenuConfig`](Navigation#starting-mode) reads it — [Pages](Navigation#pages) |
+| `Tab reached the menu router for player … although CustomHUD removed it this tick, so core acted on it.` (or another key) | SwiftlyS2 acted on a key CustomHUD hides from it in `mouse`, `numbers` or `wasd` mode — [Modes](Navigation#modes) | Report it with your SwiftlyS2 version |
 
 ---
 
@@ -61,6 +63,7 @@ CustomHUD's console lines start with `[CustomHUD]`. Warnings and errors always p
 | A supported plugin is missing from the `Drawing <Plugin>'s menus from its API.` lines at start | The plugin is not installed, or failed to load | Check its own startup errors |
 | WeaponSkins has no weapon-category tabs or pins | WeaponSkins older than 0.9.0 | Update it |
 | Ranks' `Custom` rank icons show only a colour | The icon numbers are outside `0`–`18` and `26283401`–`26283500` | Expected — [Ranks](Supported-Plugins#ranks) |
+| The server hitches as VIP pages change | VIPCore older than 1.3.1 reads its whole config on every group and perk lookup | Update VIPCore. With [`DetailedLogging`](Configuration#customhud), each `applied` line's `build=` is the page's own time |
 
 ---
 
@@ -68,9 +71,8 @@ CustomHUD's console lines start with `[CustomHUD]`. Warnings and errors always p
 
 | Problem | Cause | Solution |
 |---------|-------|----------|
-| Nothing is captured | `NativeText.Enabled` was turned on without a restart, or no profile has `"Capture": true` | Restart, and set `Capture` on the kind's profile |
-| A kind with its own profile is not captured | The profile lacks `"Capture": true`; it does not inherit from `Default` | Add `"Capture": true` — [Native Text Capture](Native-Text-Capture) |
-| Chat lines vanish from chat | `Chat` captures chat, or `Default` captures every kind | Turn that `Capture` off |
+| Nothing is captured | Every kind under `Messages` is `"game"`, or a name is misspelt, which the console logs | Set the kind to `"hud_text"` or `"hud_alert"`, then check it with `!ch_test center` or `!ch_test alert` — [Native Text Capture](Native-Text-Capture) |
+| Chat lines vanish from chat | `Messages` captures `Chat` or `ChatEndOfRound` | Set it to `"game"` |
 | Centre-screen HTML is not captured | `SendCenterHTML` is not a text message | Expected |
 | `Native text capture threw; passing the message through.` | A capture fault; the game showed the message instead | Report it |
 
@@ -81,7 +83,7 @@ CustomHUD's console lines start with `[CustomHUD]`. Warnings and errors always p
 | Problem | Cause | Solution |
 |---------|-------|----------|
 | A plugin's panel never appears | The player is a bot or not yet authorised by Steam, or lacks the Workshop addon | Expected for bots; serve the addon to everyone |
-| `Show` returns `false` | The panel name is not in `Panels`, or its `File` is empty | Fix it in [Panels](Configuration#panels) |
+| `Show` returns `false` | The panel name is neither a shipped panel nor in `PanelLayouts`, or its `File` is empty | Fix it — [Your own layouts](Layouts#your-own-layouts) |
 
 ---
 

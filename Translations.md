@@ -15,9 +15,10 @@ CS2 has no Lithuanian client language, so `lt.jsonc` reaches players only with S
 | Keys | Shown |
 |------|-------|
 | `customhud.prefix`, `customhud.nav.*`, `customhud.scale.*` | Replies to `!setnav` and `!hudscale` |
+| `customhud.test.*` | Replies to `!ch_test`, and the sample centre message and alert it sends without text of its own |
 | `customhud.hint.<mode>`, `customhud.hint.<mode>.view` | The footer line per mode — [Hints](Configuration#hints) |
 | `customhud.legend.<verb>` | The words in the list's key legend |
-| `customhud.eyebrow.<plugin>` | The gold line over a plugin's title — [Eyebrows](#eyebrows) |
+| `customhud.eyebrow.<plugin>` | The line naming a plugin over its menus — [Eyebrows](#eyebrows) |
 | `customhud.lead` | The tag on a vote's leading row |
 | `customhud.ranks.*`, `customhud.weaponstats.*`, `customhud.prestige.*`, `customhud.weaponskins.*`, `customhud.shop.*`, `customhud.maps.*`, `customhud.vip.*`, `customhud.admins.*` | Captions on the [designed pages](Supported-Plugins) |
 
@@ -27,7 +28,7 @@ Only the chat replies take SwiftlyS2 colour tags such as `[green]`. Everything e
 
 ## Eyebrows
 
-The gold line over a menu's title. In a submenu it is the top menu's title; on a top menu, CustomHUD shows the first of these that exists:
+The line naming a menu's plugin: the band over the title in the `_v2` layouts, gold over it in the first designs. In a submenu it is the top menu's title; on a top menu, CustomHUD shows the first of these that exists:
 
 1. `customhud.eyebrow.<plugin>`, where `<plugin>` is the first part of the menu's id: `missions` for `missions.main`.
 2. The supported plugins' own lines: `customhud.eyebrow.shop`, `maps`, `ranks`, `vip`, `admins` and `mix`.

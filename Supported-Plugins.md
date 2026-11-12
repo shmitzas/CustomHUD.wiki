@@ -6,7 +6,7 @@ CustomHUD draws these plugins' menus as designed pages, reading prices, votes, r
 |--------|-------|-------|
 | [WeaponSkins](https://github.com/samyycX/WeaponSkins) | 0.7.0 | `weaponskins.*` |
 | [ShopCore](https://github.com/SwiftlyS2-Plugins/ShopCore) | 1.1.9 | `shopcore.*` |
-| [MapChooser](https://github.com/SwiftlyS2-Plugins/MapChooser) | 1.5.0 | `mapchooser.*` |
+| [MapChooser](https://github.com/SwiftlyS2-Plugins/MapChooser) | 1.6.0 | `mapchooser.*` |
 | [Ranks](https://github.com/SwiftlyS2-Plugins/Ranks) | 1.0.5 | `ranks.*` |
 | Ranks_WeaponStats | Any | `weaponstats.*` |
 | Ranks_CustomCombos | 1.0.2 | `customcombos.*` |
@@ -24,7 +24,7 @@ CustomHUD draws these plugins' menus as designed pages, reading prices, votes, r
 
 ![The WeaponSkins locker in mouse mode: a category sidebar beside a grid of weapon cards](weaponskins.webp)
 
-A skin locker: the categories in a sidebar, a card per finish with its art and rarity glow, and an inspect card for name tag, wear, seed and StatTrak™. The item you have on is outlined.
+A skin locker in CS2's own store look: the sections in a sidebar, Weapon Skins' categories as a mosaic of your own finishes with how many guns each holds and how many wear a finish, a tile per item with its art and rarity, and the finish a weapon wears or the agent you play in a spotlight over the list. Its **Properties** button opens the item's settings: for a weapon, an inspect card for name tag, wear, seed and StatTrak™, with its sticker and charm slots as tiles that open each slot. The item you have on is marked green.
 
 Weapon categories as tabs and pins need WeaponSkins 0.9.0.
 
@@ -34,7 +34,9 @@ Weapon categories as tabs and pins need WeaponSkins 0.9.0.
 
 ![ShopCore in mouse mode: category tabs over an item card with its price, and the credits balance](shopcore.webp)
 
-Category tabs, item cards with prices, and a product page with your balance and **Buy** and **Preview**. Owned, equipped and unaffordable items are marked.
+Category tabs, each category's sections as tiles, item cards with prices, and a product page with your balance and **Buy** and **Preview**. Owned, equipped and unaffordable items are marked.
+
+A section's tile shows its art, how many items it holds, what its cheapest item left costs and how many you own; in **Inventory**, what runs out first. These need ShopCore 1.2.0; an older ShopCore's tiles show the item count alone.
 
 ---
 
@@ -43,6 +45,8 @@ Category tabs, item cards with prices, and a product page with your balance and 
 ![A MapChooser map vote in mouse mode: six map screenshots, each with its vote count](mapchooser.webp)
 
 Map votes over each map's screenshot, with a tally that moves as votes land. MapChooser's map menu becomes the sidebar, holding voting, nominating and the admin pages. Stock maps show their screenshot; any other map shows its prefix, such as `AWP`.
+
+The map cycle lists the maps in order, marking the one on now and the one up next. Each row has **▲** and **▼** to move its map and a bin to remove it, which asks first.
 
 ---
 
@@ -60,7 +64,7 @@ Ranks' `Custom` rank mode shows icons `0`–`18` and the set `skillgroup26283401
 
 ![The VIPCore perks page in mouse mode: the player's tier and expiry over a card per perk](vipcore.webp)
 
-Your membership over its perk cards, a gun loadout picker, and admin pages to manage and grant VIP.
+Your membership over its perk cards, a gun loadout picker, and admin pages to manage and grant VIP. In a keyboard mode Perks lists each group you hold with its end date. From VIPCore 1.4.0, Grant VIP takes a page per choice: the player, the group, the length, then where.
 
 ---
 
@@ -82,14 +86,14 @@ Captain picks, the team draft, the knife round's side, the map vote and the mid-
 
 Any other `Core.Menu` menu draws as the list, docked at the left: switches, sliders, selectors and submenus drawn as what they are, and a legend of the keys that work on the focused row.
 
-- A gold line over a plugin's title is one translation line away — [Translations](Translations#eyebrows).
+- A line naming a plugin over its menus is one translation line away — [Translations](Translations#eyebrows).
 - Designed pages for another plugin: open a [plugin menu support request](https://github.com/shmitzas/CustomHUD/issues/new?template=plugin-menu-support.yml).
 
 ---
 
 ## Views
 
-Each designed page draws as a view. `PageViews` in [`config.jsonc`](Configuration#customhud) picks another by menu id or `prefix.*`, winning over the built-in choice and the plugin's own:
+Each designed page draws as a view. `PageViews`, a setting you add to [`config.jsonc`](Configuration#settings-you-add-yourself) yourself, picks another by menu id or `prefix.*`, winning over the built-in choice and the plugin's own:
 
 ```jsonc
 {
@@ -106,8 +110,9 @@ The end-of-map vote draws as poll rows, and the shop's item list as a price list
 
 | Plugin | Views |
 |--------|-------|
-| ShopCore | `shop-grid`, `shop-list`, `shop-product`, `shop-inventory` |
-| MapChooser | `maps-board`, `maps-rows`, `maps-pool`, `maps-rtv` |
+| WeaponSkins | `ws-categories`, `ws-agents`, `ws-knives`, `ws-gloves` |
+| ShopCore | `shop-categories`, `shop-grid`, `shop-list`, `shop-product`, `shop-inventory` |
+| MapChooser | `maps-board`, `maps-rows`, `maps-pool`, `maps-rtv`, `maps-cycle` |
 | Ranks | `ranks-rank`, `ranks-stats`, `ranks-weapons`, `ranks-board`, `ranks-settings` |
 | VIPCore | `vip-perks`, `vip-options`, `vip-guns`, `vip-tiers`, `vip-users`, `vip-grant` |
 | Admins | `admins-players`, `admins-player`, `admins-ban`, `admins-bans`, `admins-record`, `admins-votes`, `admins-staff` |

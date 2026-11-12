@@ -10,7 +10,7 @@ Two ways another plugin reaches CustomHUD: the `CustomHUD.Panels.v1` shared inte
 
 | Member | Description |
 |--------|-------------|
-| `IReadOnlyCollection<string> Profiles { get; }` | Panel names from the server's [`Panels`](Configuration#panels) config |
+| `IReadOnlyCollection<string> Profiles { get; }` | Panel names the server can show: `versus`, `ready`, `timeout`, and any in its [`PanelLayouts`](Layouts#your-own-layouts) |
 | `bool Show(int playerId, string profile, IReadOnlyDictionary<string, string> variables, IEnumerable<string>? classes = null, float? durationSeconds = null)` | Show or update a panel for one player. `false` for an unknown panel, or one without a `File` |
 | `void Hide(int playerId, string profile)` | Hide one panel for one player |
 | `void HideAll(int playerId)` | Hide every panel the player has open |
@@ -43,7 +43,7 @@ new MenuRawNode("customhud.panorama", "icon=7;danger")
 ```
 
 - Directives are separated by `;`, so a text value runs to the next `;`.
-- A value that becomes a class name — `at=`, `view=`, `group=`, the tones, `glyph=`, `vglyph=`, `tagglyph=`, `swatch=`, `track=`, `tint=` — must be 1–24 lowercase letters, digits or `-`. Anything else is ignored.
+- A value that becomes a class name — `at=`, `view=`, `variant=`, `group=`, the tones, `glyph=`, `vglyph=`, `tagglyph=`, `swatch=`, `track=`, `tint=`, an `act=` icon — must be 1–24 lowercase letters, digits or `-`. Anything else is ignored.
 - Unknown directives are ignored, so a node meant for a newer CustomHUD never breaks an older one.
 - `customhud.panorama` keeps working on a server that renamed the renderer with `RendererId`.
 - Without a raw node, a row's text still splits on tabs: `"AK-47\t500 XP\t7"` is the label, a right-hand value and an icon badge.
@@ -68,11 +68,12 @@ new MenuRawNode("customhud.panorama", "icon=7;danger")
 | Directive | Effect |
 |-----------|--------|
 | `at=<region>` | Place the entry in a region of the page layout: `banner` (5 slots), `detail` (28), `detailbar` (3), `foot` (4), `aside` (8), `strip` (10). Absent, unknown or full: the main list |
-| `chip[=<tone>]` | A chip beside the title, up to 3. The text's first part is the value, the part after a tab its caption |
+| `chip[=<tone>]` | A chip beside the title, up to 3. The text's first part is the value, the part after a tab its caption. The WeaponSkins locker joins them into one line at the right of its bar |
 | `head` | Not drawn: its tab-separated text becomes the column heads, up to 6 |
 | `section` | A heading across the page that starts a new line of cards. Text after a tab shows beside it |
 | `group=<token>` | Adds `grp-<token>`. On a `section`, every entry up to the next section carries it |
 | `view=<token>` | Draw the page as that [view](Supported-Plugins#views). The first entry with one wins, and `PageViews` wins over it |
+| `variant=<token>` | Draw the view in a variant its stylesheet defines, such as `compact` on `vip-grant`. Mouse pages only |
 | `inline` | Join the entry before it as a second button on its slot, such as **Sell** beside an owned item |
 | `fold` | No slot on a mouse page, because another entry shows what it says. Keyboard pages still draw it |
 
@@ -118,21 +119,35 @@ Views add `tone=` values of their own: rank tiers `r1`–`r7`, Premier bands `cs
 |-----------|--------|
 | `verb=<word>` | The legend's word for the entry: `select`, `pick`, `open`, `switch`, `edit`, `change`, `vote` or `apply` |
 | `primary` | The page's main action, in views that draw one |
-| `info` | A fact, not an action: no key and nothing to click. Added for you on a component whose selection does nothing |
+| `info` | A fact, not an action: no key and nothing to click. Added for you on a component whose selection does nothing. In a keyboard mode the cursor steps past it, unless the page holds nothing else |
 | `submenu` | A `›` at the right. Added for you on a `SubmenuComponent` |
+| `act=<action>\|<icon>[\|danger][\|off]` | A small icon button on the row's right end, in the page locker's list, up to 3. A click sends the row that action, as a key bound to it would: one the menu declares itself, taken by the row's `HandleActionAsync`. `danger` turns it red on hover; `off` dims it and makes it do nothing. Keyboard pages draw none |
 | `divider` | No row; a rule in the sidebar. Added for you on a `DividerComponent` |
 | `kind=<kind>` | What the row is: `input`, `toggle`, `slider`, `choice`, `selector` or `progress`. Added for you on SwiftlyS2's components |
 | `on=1`, `pct=<N>`, `num=<text>` | With `kind=`: a toggle that is on, a slider's position `0`–`100`, and its value as shown |
 
 ### Card pages
 
-In a layout with a `Card` profile — the WeaponSkins locker — a page whose first row carries `hero` draws as an inspect card.
+In a layout with a `Card` profile — the WeaponSkins lockers — a page whose first row carries `hero` draws as an inspect card.
 
 | Directive | Effect |
 |-----------|--------|
 | `hero` | On the first body row: the row is the card's name, `type=` its rarity line, `image=` its picture |
 | `inline` | On a later row: join the field above as its slider bar, switch or clear button |
 | `track=<preset>` | On an inline slider: adds `track-<preset>`. `wear` bands it with the five exteriors |
+| `slot=<pick>\|<image>\|<name>` | On a row that opens a page, once per slot: a tile under its field showing `image=` art, named on hover. A click opens the row's page and picks the entry whose `Tag` reads as `<pick>`; an empty pick stops at the page. Drawn only by the WeaponSkins locker |
+
+### Spotlight
+
+In a layout with a `Spot` profile — the WeaponSkins locker — a header entry marked `spot` draws over the list: the item the page is about. Other layouts leave it out of the title.
+
+| Directive | Effect |
+|-----------|--------|
+| `spot` | On a header entry: its text is the item's name |
+| `fact=<label>\|<value>` | A row of its table, up to 4 |
+| `sub=`, `type=`, `note=` | The line over the name, the grade under it in the grade's colour, and a status |
+| `image=`, `icon=`, `chosen` | Its picture, its rarity, and the status drawn as worn |
+| `link=<entry>\|<pick>\|<label>` | A button labelled `<label>` under its table. A click opens the root menu's entry whose component id is `<entry>`, then the row there whose `Tag` reads as `<pick>`; an empty pick stops at the page. Back returns to the spotlight. Send it only while that entry is visible and enabled |
 
 ### Image keys
 
@@ -144,7 +159,7 @@ In a layout with a `Card` profile — the WeaponSkins locker — a page whose fi
 | `rank/wingman<N>` | The Wingman emblem, `0`–`18` |
 | `rank/level<N>` | A level badge, `1`–`10` |
 
-Pictures draw in the lists, the page layout and the WeaponSkins locker; the classic layouts have no picture slot. Sticker art draws only in WeaponSkins' two layouts, and `map/` and `rank/` keys not in the WeaponSkins locker.
+Pictures draw in the lists, the page layout and the WeaponSkins lockers; the classic layouts have no picture slot. Sticker art draws only in WeaponSkins' layouts, and `map/` and `rank/` keys not in the WeaponSkins lockers.
 
 ---
 

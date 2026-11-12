@@ -1,138 +1,105 @@
 # Layouts
 
-A layout is the Panorama file a menu draws in. Layouts ship in the CustomHUD Workshop addon on each player's game; `config.jsonc` (in `addons/swiftlys2/configs/plugins/CustomHUD/`) chooses one per menu and mode, and needs no entries for the shipped look.
+A layout is the Panorama file a menu, message or panel draws in. `config.jsonc` (in `addons/swiftlys2/configs/plugins/CustomHUD/`) names a layout by its file, without `.vxml_c` — [Configuration](Configuration#menus). Layouts ship in the CustomHUD Workshop addon on each player's game.
 
 - A layout the player's addon does not have draws nothing, and the server cannot tell.
-- A profile you set is not merged with `Default`: a field you leave out takes the classic value in [Profile fields](#profile-fields).
+- Names are not case-sensitive, and the file's `.vxml_c` may stay on: `"MENU_LIST_V2.vxml_c"` is `"menu_list_v2"`.
 
 ---
 
-## Which layout draws a menu
+## Menu layouts
 
-The first match wins.
+| Layout | Players | Plugins | Draws |
+|--------|---------|---------|-------|
+| `menu_locker_v2` | Mouse | ShopCore, MapChooser, Ranks, VIPCore, Admins, MixScrims | The designed pages — [Supported Plugins](Supported-Plugins) |
+| `menu_skins_mouse_v2` | Mouse | WeaponSkins | The skin locker |
+| `menu_list_mouse_v2` | Mouse | Every plugin | The list, with a scrollbar, `<` and `×` |
+| `menu_list_v2` | Keyboard | Every plugin | The list, with a key legend, and a supported plugin's name and art |
+| `menu_list_skins_v2` | Keyboard | Every plugin | The same list, with sticker art for WeaponSkins |
+| `menu_mouse` | Mouse | Every plugin | The classic tile grid |
+| `menu` | Keyboard | Every plugin | The classic list |
+| `menu_shop`, `menu_skins`, `menu_teampick` | Keyboard | Every plugin | The classic list styled for a shop, a skin picker or MixScrims' team pick |
 
-| Mode | Order |
-|------|-------|
-| `mouse` | `MouseLayouts` → built-in rules → `Overrides` → `Mouse` → the mouse list |
-| `wasd`, `buttons`, `numbers` | `Overrides` → `Wasd`, `Buttons` or `Numbers` → `Default` → the list |
-
-- `MouseLayouts` and the built-in rules match an exact menu id first, then the longest `prefix.*`. `Overrides` match exact ids only.
-- The built-in rules give `weaponskins.*` the WeaponSkins locker, and the other [supported plugins](Supported-Plugins) the page layout. They live in the plugin, so an update can improve them.
-- A supported plugin's list carries its name and art. Setting `Default` replaces it too.
-
----
-
-## Shipped layouts
-
-| File | Draws | Used for |
-|------|-------|----------|
-| `menu_list.vxml_c` | The list | Keyboard modes |
-| `menu_list_skins.vxml_c` | The list with sticker art | WeaponSkins, keyboard modes |
-| `menu_list_mouse.vxml_c` | The list with a scrollbar and buttons | Mouse mode |
-| `menu_locker.vxml_c` | The page layout: sidebar, tabs, chips and views | Supported plugins but WeaponSkins, mouse mode |
-| `menu_skins_mouse.vxml_c` | The WeaponSkins locker | WeaponSkins, mouse mode |
-| `menu.vxml_c` | The classic list | `"Default": {}` |
-| `menu_mouse.vxml_c` | The classic tile grid | A `Mouse` profile — [The classic look](#the-classic-look) |
-| `menu_teampick.vxml_c`, `menu_shop.vxml_c`, `menu_skins.vxml_c` | Variants of the classic list | An `Overrides` entry |
-| `hud_text.vxml_c`, `hud_alert.vxml_c` | Captured HUD text | [Native Text Capture](Native-Text-Capture) |
-| `panel_versus.vxml_c`, `panel_ready.vxml_c`, `panel_timeout.vxml_c` | Panels | [Panels](Configuration#panels) |
-
-Rows per layout: the keyboard lists and the classic lists 20, the mouse list 24, the page layout 48, the tile grid 60, the WeaponSkins locker 128.
+A layout named for a mode or a plugin the table does not list draws the plugin's default instead, and logs a warning.
 
 ---
 
-## The classic look
+## Designs
 
-Every keyboard menu in the classic list:
+| Layouts | Look |
+|---------|------|
+| Names ending in `_v2` | CS2's own store: its navy, light blue for what is open or picked, green for what you have equipped |
+| The same names without `_v2`: `menu_locker`, `menu_skins_mouse`, `menu_list_mouse`, `menu_list`, `menu_list_skins`, `hud_text`, `hud_alert` | The first designs: near-black panels with an orange accent and gold captions |
+
+- Both designs draw the same pages from the same data, so a switch changes the look and nothing else.
+- The exception is WeaponSkins: `menu_skins_mouse` opens Rifles in place of the categories page, and lists the properties pages in its sidebar.
+
+---
+
+## Message and panel layouts
+
+| Layout | Draws |
+|--------|-------|
+| `hud_text` | A small box near the top of the screen, for 5 seconds — [Native Text Capture](Native-Text-Capture) |
+| `hud_alert` | A larger, louder box, for 4 seconds |
+| `hud_text_v2`, `hud_alert_v2` | The same two boxes in CS2's own store look |
+| `panel_versus`, `panel_ready`, `panel_timeout` | The versus strip, the ready counter and the timeout banner — [Panels](Configuration#panels) |
+
+---
+
+## One menu in another layout
+
+`MenuOverrides`, a setting you add yourself, picks layouts for one menu id, or for every id that starts with a prefix, `prefix.*`. It wins over `Menus`, and a mode it leaves out keeps the plugin's.
 
 ```jsonc
 {
   "CustomHUD": {
-    "Default": {}
-  }
-}
-```
-
-Mouse menus that no rule matches in the classic tile grid:
-
-```jsonc
-{
-  "CustomHUD": {
-    "Mouse": {
-      "File": "menu_mouse.vxml_c",
-      "RowSlots": 60,
-      "ShowAllRows": true,
-      "Panels": {
-        "Body": "grid"
-      },
-      "Row": {
-        "PanelId": "tile_{0}",
-        "LabelVar": "tile_{0}",
-        "ValueVar": "tile_{0}_value",
-        "KeyVar": null,
-        "IconPanel": "tile_{0}_icon"
-      },
-      "Classes": {
-        "RowCount": "hk-tiles-{0}"
-      }
-    }
-  }
-}
-```
-
-Supported plugins keep their pages in mouse mode: their built-in rules come first.
-
----
-
-## Overrides
-
-One menu in another layout, keyed by its exact id. An override applies in every keyboard mode, and in mouse mode to a menu no mouse rule matches.
-
-```jsonc
-{
-  "CustomHUD": {
-    "Overrides": {
+    "MenuOverrides": {
       "mixscrims.team-pick": {
-        "File": "menu_teampick.vxml_c",
-        "RowSlots": 10
-      },
-      "shopcore.buy.items": {
-        "File": "menu_shop.vxml_c"
+        "Keyboard": "menu_teampick"
       }
     }
   }
 }
 ```
 
-In the keyboard modes MixScrims' team pick draws in the team-pick variant, ten rows at a time, and ShopCore's item list in the shop variant. Mouse players keep both plugins' pages. [`DetailedLogging`](Configuration#customhud) logs each menu's id as it draws.
+MixScrims' team pick draws in the team-pick list for keyboard players; mouse players keep MixScrims' designed page. [`DetailedLogging`](Configuration#customhud) logs each menu's id as it draws.
 
 ---
 
-## MouseLayouts
+## Your own layouts
 
-Mouse-only rules, by exact id or `prefix.*`, winning over the built-in rules. A `weaponskins.*` rule replaces the WeaponSkins locker; a rule for another plugin changes its menus in mouse mode alone. Any profile works here, such as the tile grid above.
+A layout of your own is a file in a Workshop addon you build and serve yourself — [Building](Building#panorama-layouts). Name it in one of these settings you add to `config.jsonc`, then pick that name as you would a shipped one.
 
----
+| Setting | Holds |
+|---------|-------|
+| `MenuLayouts` | Menu layouts, for `Menus` and `MenuOverrides` |
+| `MessageLayouts` | Message layouts, for `Messages` |
+| `PanelLayouts` | Panel layouts, for `Panels` |
 
-## Profile fields
+```jsonc
+{
+  "CustomHUD": {
+    "MenuLayouts": {
+      "my-list": {
+        "File": "my_list.vxml_c",
+        "RowSlots": 10
+      }
+    },
+    "Menus": {
+      "Other": {
+        "Keyboard": "my-list"
+      }
+    }
+  }
+}
+```
 
-A profile names a layout and the panels, variables and classes inside it. Pointing at a shipped layout needs only `File`, and `RowSlots` for fewer rows; the rest matters only for a layout of your own.
+Every other plugin's menus draw in `my_list.vxml_c` for keyboard players, ten rows at a time.
 
-| Field | Default | Description |
-|-------|---------|-------------|
-| `File` | `"menu.vxml_c"` | Compiled layout, read from `LayoutRoot` unless it contains a `/`. Keep the `_c` |
-| `RowSlots` | `20` | Rows to draw, `1`–`256`. More than the layout has loses the rest |
-| `ShowAllRows` | `false` | Draw every row and scroll, instead of pages |
-| `PageTiles` | `false` | With `ShowAllRows`, in mouse mode: page a longer list through a card at each end |
-| `Panels` | Classic ids | Panels the renderer addresses: `Shell`, `Body`, `Title`, `Footer`, and the mouse buttons `Back`, `Previous`, `Next` and `Close` |
-| `Variables` | Classic ids | Text variables for the title, footer and page counter |
-| `Row` | `option_{0}` … | Row panel and variable names. `{0}` = row index |
-| `Classes` | Classic classes | Classes set on rows and the shell, and `ScaleSteps`: `[80, 90, 100, 110, 125, 150]` |
-| `Sidebar` | `null` | The root menu as a sidebar, mouse mode |
-| `Tabs` | `null` | The second level as tabs, mouse mode |
-| `Card` | `null` | An inspect card for `hero` pages |
-| `Page` | `null` | Page-layout parts: eyebrow, chips, tabs, regions, views |
-| `ColorIcons` | `{}` | Text colour → icon token |
-| `BlankOnOpen` | `[]` | Variables cleared when the layout opens |
-
-Every field, commented, is in [`CustomHudConfig.cs`](https://github.com/shmitzas/CustomHUD/blob/main/src/Config/CustomHudConfig.cs). A layout of your own also needs your own Workshop addon — [Building](Building#panorama-layouts).
+- `File` is read from `LayoutRoot` unless it holds a `/`. Keep the `_c`.
+- A menu layout that restyles a shipped one names it as `Base` and needs nothing but its `File`. It then serves the same players and plugins: [Layout Variations](Layout-Variations) shows every step.
+- A shipped layout's file is its name plus `.vxml_c`, so yours can start from any of them. Rows per file: `menu_list_v2`, `menu_list_skins_v2` and the classic lists 20, `menu_list_mouse_v2` 24, `menu_locker_v2` 48, `menu_mouse` 60, `menu_skins_mouse_v2` 128.
+- Any other layout of your own is merged with nothing: a field you leave out takes the source's default, not the shipped layout's. The fields name the panels, variables and classes the file declares, commented in [`CustomHudConfig.cs`](https://github.com/shmitzas/CustomHUD/blob/main/src/Config/CustomHudConfig.cs) for menus, [`NativeTextConfig.cs`](https://github.com/shmitzas/CustomHUD/blob/main/src/Config/NativeTextConfig.cs) for messages and [`PanelConfig.cs`](https://github.com/shmitzas/CustomHUD/blob/main/src/Config/PanelConfig.cs) for panels.
+- One named like a shipped layout replaces it wherever that name is picked.
+- A message layout with `"Suppress": false` leaves the game's copy on screen too, which helps while styling one.

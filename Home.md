@@ -25,7 +25,7 @@ One renderer for every plugin's menus.
 - 🕹️ **Four navigation modes** — each player picks `buttons`, `wasd`, `numbers` or `mouse`
 - 🔍 **Menu scale** — each player resizes menus with `!hudscale`
 - 🍪 **Remembered choices** — mode and scale kept across restarts with Cookies
-- 🧱 **Layouts per menu** — the list, the classic look, or your own Panorama layout
+- 🧱 **Layouts by name** — designed pages, the list or the classic look for each plugin, or your own Panorama layout
 - 💬 **Native text capture** — the game's centre text and alerts in the same style
 - 🧩 **Panels API and directives** — other plugins show panels and style their rows
 - 🌐 **Translations** — English, Lithuanian and partial Brazilian Portuguese
@@ -36,7 +36,7 @@ One renderer for every plugin's menus.
 |-------|-------------|
 | **[Features](Features)** | Everything CustomHUD does |
 | **[Installation](Installation)** | Install and verify |
-| **[Commands](Commands)** | `!setnav`, `!hudscale` and the number keys |
+| **[Commands](Commands)** | `!setnav`, `!hudscale`, `!ch_test` and the number keys |
 | **[Navigation](Navigation)** | Modes, keys, pages and scale |
 | **[Configuration](Configuration)** | Every setting, with defaults |
 
@@ -46,8 +46,9 @@ One renderer for every plugin's menus.
 |-------|-------------|
 | **[Supported Plugins](Supported-Plugins)** | The designed pages, and their views |
 | **[Layouts](Layouts)** | Which layout draws each menu |
+| **[Layout Variations](Layout-Variations)** | Your own look for a shipped layout, step by step |
 | **[Native Text Capture](Native-Text-Capture)** | The game's HUD text in CustomHUD's layouts |
-| **[Translations](Translations)** | Languages, and the gold line over each plugin |
+| **[Translations](Translations)** | Languages, and the line naming each plugin over its menus |
 
 ---
 
@@ -57,6 +58,7 @@ One renderer for every plugin's menus.
 |-------|-------------|
 | **[API Reference](API-Reference)** | The Panels API and menu directives |
 | **[API Integration](API-Integration)** | Show panels and style your plugin's menus |
+| **[Integrating a Plugin](Integrating-A-Plugin)** | Designed pages for another plugin, step by step, in CustomHUD's source |
 | **[Building](Building)** | Build from source |
 | **[Troubleshooting](Troubleshooting)** | Symptoms, causes and fixes |
 

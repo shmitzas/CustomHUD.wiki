@@ -45,7 +45,7 @@ resources/
   translations/              en, lt, pt-BR
   panorama/                  Layouts, styles and images for the Workshop addon
 lib/                         The supported plugins' contracts, compiled against
-scripts/                     Generators for layouts and art classes, the Panorama watcher
+scripts/                     Generators for layouts and art classes, the Panorama watcher, the audit
 tools/SoftDependencyCheck/   Checks every supported plugin stays optional
 docs/                        Design and authoring documents
 config.example.jsonc         An annotated config
@@ -63,6 +63,7 @@ config.example.jsonc         An annotated config
 
 ## Contributing
 
+- Run `pwsh -File scripts/audit.ps1` before you push. It checks what CS2 never reports (unknown properties, selector limits, what a layout may contain), the generated files and the translations, then builds as CI does. The [contributor guide](https://github.com/shmitzas/CustomHUD/blob/main/.github/copilot-instructions.md) covers the rest of the loop.
 - CI runs `tools/SoftDependencyCheck`, which loads the published plugin with no supported plugin installed and names any type that would not load.
 - `scripts/update-contracts.ps1` rebuilds the contracts in `lib/` from the supported plugins' repositories.
 - [Testing Guide](https://github.com/shmitzas/CustomHUD/blob/main/docs/TestingGuide.md) is a pass over every surface. [Public Port](https://github.com/shmitzas/CustomHUD/blob/main/docs/PublicPort.md) records the constraints behind `src/Rendering` and `src/Input`; read it before changing either.

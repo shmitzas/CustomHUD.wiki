@@ -1,6 +1,6 @@
 # Commands
 
-Chat: `!setnav` (or `/setnav`). Console: `sw_setnav`. Every command is open to every player; CustomHUD has no admin commands, and command names are fixed.
+Chat: `!setnav` (or `/setnav`). Console: `sw_setnav`. Command names are fixed, and every command but `!ch_test` is open to every player.
 
 ---
 
@@ -29,3 +29,16 @@ These act only for players in `numbers` mode, on menus CustomHUD draws.
 `css_1` … `css_9` and `ms_1` … `ms_9` work too, so binds from a CounterStrikeSharp or MatchZy server keep working.
 
 Players bind each number key and keep its weapon slot: `bind 1 "slot1; sw_1"`.
+
+---
+
+## Admin commands
+
+Permission: `custom_hud`.
+
+| Command | Description |
+|---------|-------------|
+| `!ch_test center <text>` | Send yourself a centre message the way any plugin does, then name what draws it: the layout `Messages.Center` picks, or the game — [Native Text Capture](Native-Text-Capture) |
+| `!ch_test alert <text>` | The same for an alert and `Messages.Alert` |
+
+Without text, each sends a sample line in your language.

@@ -9,12 +9,13 @@
 | Menu scale | Each player resizes menus with `!hudscale` — [Navigation](Navigation#scale) |
 | Remembered choices | Mode and scale kept across restarts with the Cookies plugin — [Navigation](Navigation#remembering-choices) |
 | Views | Another design for any designed page — [Supported Plugins](Supported-Plugins#views) |
-| Layouts | Per mode and per menu: the list, the classic list and tile grid, or your own — [Layouts](Layouts) |
+| Two designs | CS2's own store look in the `_v2` layouts, or the first, orange-accented designs, picked for each plugin — [Layouts](Layouts#designs) |
+| Layouts by name | For each plugin, mouse and keyboard players apart: designed pages, the list, the classic look, or your own — [Layouts](Layouts) |
 | Native text capture | The game's centre text, alerts and other HUD text in CustomHUD's layouts — [Native Text Capture](Native-Text-Capture) |
 | Panels API | Other plugins show a versus strip, a ready counter or a timeout banner — [API Reference](API-Reference#panels) |
 | Menu directives | Plugins add icons, pills, meters and art to their rows, with no reference to CustomHUD — [API Reference](API-Reference#directives) |
-| Translations | English, Lithuanian and partial Brazilian Portuguese, and a gold line of your own over any plugin's menus — [Translations](Translations) |
-| Live config reload | Most settings apply on save — [Configuration](Configuration) |
+| Translations | English, Lithuanian and partial Brazilian Portuguese, and a line of your own naming any plugin over its menus — [Translations](Translations) |
+| Live config reload | Every setting but `RendererId` applies on save, and one CustomHUD cannot use is logged — [Configuration](Configuration) |
 
 ---
 
