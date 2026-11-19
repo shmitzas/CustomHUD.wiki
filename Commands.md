@@ -26,9 +26,7 @@ These act only for players in `numbers` mode, on menus CustomHUD draws.
 | `!8` | `sw_8` | Next page |
 | `!9` | `sw_9` | Close the menu |
 
-`css_1` … `css_9` and `ms_1` … `ms_9` work too, so binds from a CounterStrikeSharp or MatchZy server keep working.
-
-Players bind each number key and keep its weapon slot: `bind 1 "slot1; sw_1"`.
+`!setnav numbers` prints one line to the player's console that binds keys **1**–**9** when pasted back in: `bind 1 "slot1; css_1; ms_1; sw_1"; …; bind 9 "slot9; css_9; ms_9; sw_9"`. Each key keeps its weapon slot, and the same line works on CounterStrikeSharp and ModSharp servers. CustomHUD does not answer `css_1` … `css_9` or `ms_1` … `ms_9`.
 
 ---
 

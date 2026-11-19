@@ -18,7 +18,7 @@ Each player chooses how they move through menus with `!setnav`, and how large me
 - `wasd`: **W** and **S** also walk the player.
 - `numbers`: the number keys must be bound — [Commands](Commands#numbers-mode). **A** and **D** change the slider or selector picked last; the other keys `menus.jsonc` binds, **Shift**, **F**, **E** and **Tab** by default, do nothing.
 - `mouse`: a cursor shows while a menu is open. The keys `menus.jsonc` binds, **Shift**, **F**, **A**, **D**, **E** and **Tab** by default, do nothing.
-- Mouse and numbers input plays no menu sounds.
+- Mouse and numbers input plays no menu sounds, nor do **W**, **S** and **R** in `wasd` mode.
 - A menu whose plugin removed its close key, such as MixScrims' team pick, cannot be closed in any mode.
 
 ---
@@ -32,7 +32,7 @@ A player who has never run `!setnav` starts in the mode, and reads pages of the 
 | `"swiftlys2"`, the default | `Menus.InputMethod` in `menus.jsonc`: `buttons`, `wasd`, `numbers` or `mouse`. `chat` or unset is `buttons` | `MenuLayout.MaxVisibleLines` in `menus.jsonc` |
 | `"customhud"` | `DefaultNavMode` in `config.jsonc` | `MaxVisibleLines` in `config.jsonc` |
 
-SwiftlyS2 itself ignores `wasd`, `numbers` and `mouse` in `menus.jsonc`. The console states both at start, and again when you change them.
+SwiftlyS2 itself ignores `wasd`, `numbers` and `mouse` in `menus.jsonc`. The console states both at start, and again when you change them, though not a mode `menus.jsonc` leaves unset.
 
 ### Example
 

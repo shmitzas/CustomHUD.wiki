@@ -32,7 +32,7 @@ A layout named for a mode or a plugin the table does not list draws the plugin's
 | The same names without `_v2`: `menu_locker`, `menu_skins_mouse`, `menu_list_mouse`, `menu_list`, `menu_list_skins`, `hud_text`, `hud_alert` | The first designs: near-black panels with an orange accent and gold captions |
 
 - Both designs draw the same pages from the same data, so a switch changes the look and nothing else.
-- The exception is WeaponSkins: `menu_skins_mouse` opens Rifles in place of the categories page, and lists the properties pages in its sidebar.
+- The exception is WeaponSkins: `menu_skins_mouse` opens Rifles in place of the categories page, lists the properties pages in its sidebar, and draws no spotlight and no sticker or charm tiles.
 
 ---
 
@@ -95,11 +95,11 @@ A layout of your own is a file in a Workshop addon you build and serve yourself 
 }
 ```
 
-Every other plugin's menus draw in `my_list.vxml_c` for keyboard players, ten rows at a time.
+Every other plugin's menus draw in `my_list.vxml_c` for keyboard players, at most ten rows a page.
 
 - `File` is read from `LayoutRoot` unless it holds a `/`. Keep the `_c`.
 - A menu layout that restyles a shipped one names it as `Base` and needs nothing but its `File`. It then serves the same players and plugins: [Layout Variations](Layout-Variations) shows every step.
 - A shipped layout's file is its name plus `.vxml_c`, so yours can start from any of them. Rows per file: `menu_list_v2`, `menu_list_skins_v2` and the classic lists 20, `menu_list_mouse_v2` 24, `menu_locker_v2` 48, `menu_mouse` 60, `menu_skins_mouse_v2` 128.
-- Any other layout of your own is merged with nothing: a field you leave out takes the source's default, not the shipped layout's. The fields name the panels, variables and classes the file declares, commented in [`CustomHudConfig.cs`](https://github.com/shmitzas/CustomHUD/blob/main/src/Config/CustomHudConfig.cs) for menus, [`NativeTextConfig.cs`](https://github.com/shmitzas/CustomHUD/blob/main/src/Config/NativeTextConfig.cs) for messages and [`PanelConfig.cs`](https://github.com/shmitzas/CustomHUD/blob/main/src/Config/PanelConfig.cs) for panels.
+- Any other layout of your own is merged with nothing: a field you leave out takes the source's default, not the shipped layout's. The fields name the panels, variables and classes the file declares, commented in [`CustomHudConfig.cs`](https://github.com/shmitzas/CustomHUD/blob/main/src/Config/CustomHudConfig.cs) and [`MenuPageProfile.cs`](https://github.com/shmitzas/CustomHUD/blob/main/src/Config/MenuPageProfile.cs) for menus, [`NativeTextConfig.cs`](https://github.com/shmitzas/CustomHUD/blob/main/src/Config/NativeTextConfig.cs) for messages and [`PanelConfig.cs`](https://github.com/shmitzas/CustomHUD/blob/main/src/Config/PanelConfig.cs) for panels.
 - One named like a shipped layout replaces it wherever that name is picked.
 - A message layout with `"Suppress": false` leaves the game's copy on screen too, which helps while styling one.

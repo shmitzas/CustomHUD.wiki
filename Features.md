@@ -25,4 +25,4 @@
 |---|---|
 | Menus built with the deprecated `Core.MenusAPI` | The game's centre-screen HTML, until the plugin moves to `Core.Menu` |
 | `SendCenterHTML` messages | The game draws them as before |
-| Menu sounds on mouse and numbers input | `buttons` mode |
+| Menu sounds on mouse and numbers input, and on **W**, **S** and **R** in `wasd` mode | `buttons` mode |

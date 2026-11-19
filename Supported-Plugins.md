@@ -13,10 +13,10 @@ CustomHUD draws these plugins' menus as designed pages, reading prices, votes, r
 | Ranks_Prestige | 1.0.1 | `prestige.*` |
 | [VIPCore](https://github.com/SwiftlyS2-Plugins/VIPCore) | 1.2.0 | `vipcore.*` |
 | [Admins](https://github.com/SwiftlyS2-Plugins/Admins) | 2.0.0 | `admins.*` |
-| [MixScrims](https://github.com/shmitzas/MixScrims) | Any | `mixscrims.*`, in part |
+| [MixScrims](https://github.com/shmitzas/MixScrims) | 1.13.0 | `mixscrims.*` |
 
-- A plugin older than this draws as the list, and the console names it — [Troubleshooting](Troubleshooting#supported-plugins).
-- The designed pages are mouse mode's. The keyboard modes draw the same menus as the list, with the same figures and art.
+- A plugin older than this draws its menus as plain rows, without its figures and art, and the console names it unless it has no API at all — [Troubleshooting](Troubleshooting#supported-plugins).
+- The designed pages are mouse mode's. The keyboard modes draw the same menus as the list, with the same figures and art, except that VIPCore's perks and ShopCore's rows without art of their own show a generic icon, and MixScrims' menus there leave out who called a vote and whom a kick is about, the team draft's pick order, rosters and **Your pick** card (a line per team gives its size), and the `!mix` panel's match phases.
 
 ---
 
@@ -76,7 +76,7 @@ The players as a roster beside each one's sheet, a player's actions as tiles, a 
 
 ## MixScrims
 
-Captain picks, the team draft, the knife round's side, the map vote and the mid-round votes draw as designed pages. Its centre-screen messages stay as the game draws them.
+The map vote as MapChooser's, with each map's share; the captain picker with both captain slots as cards over the players; the team draft with the pick order, both rosters, the players left and the pick clock; the knife round's side choice; the mid-round votes with who called them; and the `!mix` admin panel, the match's phases beside its switches, with its Change map and Map pool pages as MapChooser's map cards. With Ranks, players show their K/D and headshot rate, and their CS Rating in Ranks' Premier rank mode. Its centre-screen messages stay as the game draws them.
 
 ---
 

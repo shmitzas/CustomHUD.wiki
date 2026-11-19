@@ -26,7 +26,7 @@
 
 If CustomHUD fails to load while `menus.jsonc` selects it, every menu on the server fails to open — so check step 3 before step 4.
 
-To try it on one plugin first, put `Renderer` in that menu's own section of `menus.jsonc` instead, as SwiftlyS2's `menus.example.jsonc` shows.
+To try it on one menu first, put `Renderer` in that menu's own section of `menus.jsonc` instead, as SwiftlyS2's `menus.example.jsonc` shows.
 
 ---
 

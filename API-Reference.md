@@ -98,7 +98,7 @@ The lists have one region, `foot`, with 3 slots.
 | `lead` | The leading entry: a gold **Leading** tag, unless it has a tag of its own |
 | `map` | Read the label as a map name, for its art |
 | `hint` | On a header entry: its text replaces a mouse player's footer hint |
-| `live=<menu id>` | On a header entry: the sidebar entry opening that menu gets a red dot |
+| `live=<menu id>` | On a header entry: the sidebar entry whose component id is that menu id gets a red dot |
 
 ### Tones
 
@@ -135,7 +135,7 @@ In a layout with a `Card` profile — the WeaponSkins lockers — a page whose f
 | `hero` | On the first body row: the row is the card's name, `type=` its rarity line, `image=` its picture |
 | `inline` | On a later row: join the field above as its slider bar, switch or clear button |
 | `track=<preset>` | On an inline slider: adds `track-<preset>`. `wear` bands it with the five exteriors |
-| `slot=<pick>\|<image>\|<name>` | On a row that opens a page, once per slot: a tile under its field showing `image=` art, named on hover. A click opens the row's page and picks the entry whose `Tag` reads as `<pick>`; an empty pick stops at the page. Drawn only by the WeaponSkins locker |
+| `slot=<pick>\|<image>\|<name>` | On a row that opens a page, once per slot: a tile under its field showing `image=` art, named on hover. A click opens the row's page and picks the entry whose collection item, else `Tag`, reads as `<pick>`; an empty pick stops at the page. Drawn only by the WeaponSkins locker |
 
 ### Spotlight
 
@@ -147,7 +147,7 @@ In a layout with a `Spot` profile — the WeaponSkins locker — a header entry 
 | `fact=<label>\|<value>` | A row of its table, up to 4 |
 | `sub=`, `type=`, `note=` | The line over the name, the grade under it in the grade's colour, and a status |
 | `image=`, `icon=`, `chosen` | Its picture, its rarity, and the status drawn as worn |
-| `link=<entry>\|<pick>\|<label>` | A button labelled `<label>` under its table. A click opens the root menu's entry whose component id is `<entry>`, then the row there whose `Tag` reads as `<pick>`; an empty pick stops at the page. Back returns to the spotlight. Send it only while that entry is visible and enabled |
+| `link=<entry>\|<pick>\|<label>` | A button labelled `<label>` under its table. A click opens the root menu's entry whose component id is `<entry>`, then the row there whose collection item, else `Tag`, reads as `<pick>`; an empty pick stops at the page. Back returns to the spotlight. Send it only while that entry is visible and enabled |
 
 ### Image keys
 

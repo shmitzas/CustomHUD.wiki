@@ -79,7 +79,7 @@
       "Ready": "panel_ready",
       "Timeout": "panel_timeout"
     },
-    // Log every menu frame drawn and every message captured.
+    // Log every menu frame drawn, every message captured and every mouse click.
     "DetailedLogging": false
   }
 }
@@ -97,7 +97,7 @@
 | `Menus` | Per plugin | The layout each plugin's menus draw in — [Menus](#menus) |
 | `Messages` | `"game"` for each kind | The game's own HUD messages in CustomHUD's layouts — [Messages](#messages) |
 | `Panels` | Each panel's own | The layout each panel draws in — [Panels](#panels) |
-| `DetailedLogging` | `false` | Log every frame drawn, with its menu id, layout and the game-thread time each step took, and every captured message |
+| `DetailedLogging` | `false` | Log every frame drawn, with its menu id, layout and the game-thread time each step took, every captured message, and every mouse click with the branch it took or why it was dropped |
 
 ---
 

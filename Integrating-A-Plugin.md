@@ -3,7 +3,7 @@
 The steps that turned ShopCore's menus into designed pages, for another plugin. This is work in CustomHUD's own source: clone the repository and build it as [Building](Building) shows. The plugin itself needs no change, as long as its API exposes what its pages show.
 
 - A plugin you maintain can style its own menus with directives instead, with no change to CustomHUD — [API Integration](API-Integration).
-- A plugin with no API, such as MixScrims, takes steps 3, 5 and 6 only: its views come from its menu ids, and it sends its own directives.
+- A plugin with no API takes steps 3, 5, 6 and 7 only: its views come from its menu ids, and it sends its own directives.
 
 ---
 

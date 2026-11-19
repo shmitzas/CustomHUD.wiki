@@ -20,7 +20,7 @@ CS2 has no Lithuanian client language, so `lt.jsonc` reaches players only with S
 | `customhud.legend.<verb>` | The words in the list's key legend |
 | `customhud.eyebrow.<plugin>` | The line naming a plugin over its menus — [Eyebrows](#eyebrows) |
 | `customhud.lead` | The tag on a vote's leading row |
-| `customhud.ranks.*`, `customhud.weaponstats.*`, `customhud.prestige.*`, `customhud.weaponskins.*`, `customhud.shop.*`, `customhud.maps.*`, `customhud.vip.*`, `customhud.admins.*` | Captions on the [designed pages](Supported-Plugins) |
+| `customhud.ranks.*`, `customhud.weaponstats.*`, `customhud.prestige.*`, `customhud.weaponskins.*`, `customhud.shop.*`, `customhud.maps.*`, `customhud.vip.*`, `customhud.admins.*`, `customhud.mix.*` | Captions on the [designed pages](Supported-Plugins) |
 
 Only the chat replies take SwiftlyS2 colour tags such as `[green]`. Everything else is drawn by the HUD and must be plain text, and the page captions must not contain `;`.
 
@@ -30,21 +30,21 @@ Only the chat replies take SwiftlyS2 colour tags such as `[green]`. Everything e
 
 The line naming a menu's plugin: the band over the title in the `_v2` layouts, gold over it in the first designs. In a submenu it is the top menu's title; on a top menu, CustomHUD shows the first of these that exists:
 
-1. `customhud.eyebrow.<plugin>`, where `<plugin>` is the first part of the menu's id: `missions` for `missions.main`.
+1. `customhud.eyebrow.<plugin>`, where `<plugin>` is the first part of the menu's id: `weaponskins` for `weaponskins.main`.
 2. The supported plugins' own lines: `customhud.eyebrow.shop`, `maps`, `ranks`, `vip`, `admins` and `mix`.
 3. `customhud.eyebrow.default`.
 
-`""` shows no line, and colour tags are dropped. A key added to `en.jsonc` alone reaches every language. `DetailedLogging` logs each menu's id: `[CustomHUD] applied slot=3 menu=missions.main …`.
+`""` shows no line, and colour tags are dropped. A key added to `en.jsonc` alone reaches every language. `DetailedLogging` logs each menu's id: `[CustomHUD] applied slot=3 menu=weaponskins.main …`.
 
 ### Example
 
-Your server's name over every other plugin's top menus, `Missions` over menus whose ids start with `missions.`, and no line over `arenas.` menus:
+Your server's name over every other plugin's top menus, `Skins` over menus whose ids start with `weaponskins.`, and no line over `prestige.` menus:
 
 ```jsonc
 {
   "customhud.eyebrow.default": "My Server",
-  "customhud.eyebrow.missions": "Missions",
-  "customhud.eyebrow.arenas": ""
+  "customhud.eyebrow.weaponskins": "Skins",
+  "customhud.eyebrow.prestige": ""
 }
 ```
 
