@@ -14,7 +14,7 @@ CustomHUD's console lines start with `[CustomHUD]`. Warnings and errors always p
 | Config edits ignored | Edited the wrong copy | Config lives in `addons/swiftlys2/configs/plugins/CustomHUD/` |
 | A setting change did nothing | `RendererId` needs a restart | Restart |
 | `config.jsonc still has … from an older CustomHUD, which this version does not read.` | The file was written by a CustomHUD before layout names | Delete `config.jsonc` and restart, then set again what you had changed — [Configuration](Configuration) |
-| `NativeText captured HUD messages; it is now set per kind in Messages, …` | The old file captured messages | Set `Center`, `Alert` or `Notify` under `Messages` — [Native Text Capture](Native-Text-Capture) |
+| `NativeText captured HUD messages; it is now set per kind in Messages, …` | The old file captured messages | Set `Center`, `Alert` or `Notify` under `Messages` |
 | `config.jsonc: Menus.ShopCore.Keyboard "menu_locker_v2" is no keyboard layout for ShopCore, so it draws in "menu_list_v2".` (or another setting) | A name or value CustomHUD cannot use | Fix the setting it names — [Layouts](Layouts#menu-layouts) |
 | `config.jsonc could not be read, so … stay in use: …` | A value of the wrong type, such as text where a number goes | Fix the value the line names |
 | `config.jsonc: DefaultNavMode and MaxVisibleLines apply only with "MenuConfig": "customhud"; …` | You changed them while `MenuConfig` is `"swiftlys2"` | Set `"MenuConfig": "customhud"`, or set the values in `menus.jsonc` — [Starting mode](Navigation#starting-mode) |
@@ -71,7 +71,7 @@ CustomHUD's console lines start with `[CustomHUD]`. Warnings and errors always p
 
 | Problem | Cause | Solution |
 |---------|-------|----------|
-| Nothing is captured | Every kind under `Messages` is `"game"`, or a name is misspelt, which the console logs | Set the kind to `"hud_text"` or `"hud_alert"`, then check it with `!ch_test center` or `!ch_test alert` — [Native Text Capture](Native-Text-Capture) |
+| Nothing is captured | Every kind under `Messages` is `"game"`, or a name is misspelt, which the console logs | Set the kind to `"hud_text"` or `"hud_alert"`, then check it with `!ch_test center` or `!ch_test alert` |
 | Chat lines vanish from chat | `Messages` captures `Chat` or `ChatEndOfRound` | Set it to `"game"` |
 | Centre-screen HTML is not captured | `SendCenterHTML` is not a text message | Expected |
 | `Native text capture threw; passing the message through.` | A capture fault; the game showed the message instead | Report it |

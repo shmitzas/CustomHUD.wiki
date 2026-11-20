@@ -21,7 +21,9 @@ CustomHUD draws these plugins' menus as designed pages, reading prices, votes, r
 
 ## WeaponSkins
 
-![The WeaponSkins locker in mouse mode: a category sidebar beside a grid of weapon cards](weaponskins.webp)
+![The WeaponSkins locker in mouse mode: the category mosaic, an AK-47 finish in the spotlight over its finishes, its properties card, then knives, gloves, music kits and pins](weaponskins.webp)
+
+![WeaponSkins as the list in a keyboard mode: categories with their counts, a Glock-18's finishes and its properties, then sticker slots, graffiti, agents and gloves](weaponskins-sidemenu.webp)
 
 A skin locker in CS2's own store look: the sections in a sidebar, Weapon Skins' categories as a mosaic of your own finishes with how many guns each holds and how many wear a finish, a tile per item with its art and rarity, and the finish a weapon wears or the agent you play in a spotlight over the list. Its **Properties** button opens the item's settings: for a weapon, an inspect card for name tag, wear, seed and StatTrak™, with its sticker and charm slots as tiles that open each slot. The item you have on is marked green.
 
@@ -29,9 +31,11 @@ A skin locker in CS2's own store look: the sections in a sidebar, Weapon Skins' 
 
 ## ShopCore
 
-![ShopCore in mouse mode: category tabs over an item card with its price, and the credits balance](shopcore.webp)
+![ShopCore in mouse mode: category tabs over item cards with their prices, a category's sections as tiles, and a product page with the balance, Buy and Preview](shopcore.webp)
 
-Category tabs, each category's sections as tiles, item cards with prices, and a product page with your balance and **Buy** and **Preview**. Owned, equipped and unaffordable items are marked.
+![ShopCore as the list in a keyboard mode: the shop, the inventory with each item's time left, the categories with their prices, and a product with its price, duration and type](shopcore-sidemenu.webp)
+
+Category tabs, each category's sections as tiles, item cards with prices, and a product page with your balance and **Buy** and **Preview**. Owned, equipped and unaffordable items are marked. In the keyboard list, an item's page ends with **Preview** and **Buy** as keyed rows, dimmed for the refusals ShopCore's API can tell in advance.
 
 A section's tile shows its art, how many items it holds, what its cheapest item left costs and how many you own; in **Inventory**, what runs out first.
 
@@ -49,7 +53,9 @@ The map cycle lists the maps in order, marking the one on now and the one up nex
 
 ## Ranks
 
-![The Ranks page in mouse mode: the CS Rating hero card over the rank road](ranks.webp)
+![The Ranks pages in mouse mode: the CS Rating hero card over the rank road, stat tiles, weapon cards, the leaderboard podium and settings](ranks.webp)
+
+![Ranks as the list in a keyboard mode: the rank ladder, your rank, statistics and a weapon's hit stats, settings, and the leaderboards with each player's CS Rating](ranks-sidemenu.webp)
 
 Your rank on its ladder, stat tiles, weapon cards and a leaderboard podium, including the pages of Ranks_WeaponStats, Ranks_CustomCombos and Ranks_Prestige.
 
@@ -59,7 +65,9 @@ Ranks' `Custom` rank mode shows icons `0`–`18` and the set `skillgroup26283401
 
 ## VIPCore
 
-![The VIPCore perks page in mouse mode: the player's tier and expiry over a card per perk](vipcore.webp)
+![VIPCore in mouse mode: the player's tier and expiry over a card per perk, the gun menu, the VIP users table, and Grant VIP's player, length and group pages](vipcore.webp)
+
+![VIPCore as the list in a keyboard mode: the perks with their switches, the gun menu, VIP users, and Grant VIP's player, length and group pages](vipcore-sidemenu.webp)
 
 Your membership over its perk cards, a gun loadout picker, and admin pages to manage and grant VIP. In a keyboard mode Perks lists each group you hold with its end date. Grant VIP takes a page per choice: the player, the group, the length, then where.
 
@@ -67,15 +75,19 @@ Your membership over its perk cards, a gun loadout picker, and admin pages to ma
 
 ## Admins
 
+![Admins in mouse mode: the player roster beside a player's sheet, a gag step by step, the bans and comms tables, and the server actions](admins.webp)
+
+![Admins as the list in a keyboard mode: the admin menu, a player's actions, the control switches, mute lengths, punishments, history and sessions](admins-sidemenu.webp)
+
 The players as a roster beside each one's sheet, a player's actions as tiles, a punishment step by step with the message the player will read, the bans and comms tables, and vote ballots.
 
 ---
 
 ## Every other plugin
 
-![The list in keyboard mode: a numbered menu with a key legend along the bottom](list.webp)
+![The list in mouse mode: another plugin's menus docked at the left, with a back arrow, a close button and Click to select along the bottom](list.webp)
 
-Any other `Core.Menu` menu draws as the list, docked at the left: switches, sliders, selectors and submenus drawn as what they are, and a legend of the keys that work on the focused row.
+Any other `Core.Menu` menu draws as the list, docked at the left: switches, sliders, selectors and submenus drawn as what they are, and, in a keyboard mode, a legend of the keys that work on the focused row.
 
 - A line naming a plugin over its menus is one translation line away — [Translations](Translations#eyebrows).
 - Designed pages for another plugin: open a [plugin menu support request](https://github.com/shmitzas/CustomHUD/issues/new?template=plugin-menu-support.yml).

@@ -40,7 +40,7 @@ A layout named for a mode or a plugin the table does not list draws the plugin's
 
 | Layout | Draws |
 |--------|-------|
-| `hud_text` | A small box near the top of the screen, for 5 seconds — [Native Text Capture](Native-Text-Capture) |
+| `hud_text` | A small box near the top of the screen, for 5 seconds |
 | `hud_alert` | A larger, louder box, for 4 seconds |
 | `hud_text_v2`, `hud_alert_v2` | The same two boxes in CS2's own store look |
 | `panel_versus`, `panel_ready`, `panel_timeout` | The versus strip, the ready counter and the timeout banner — [Panels](Configuration#panels) |

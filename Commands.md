@@ -36,7 +36,7 @@ Permission: `custom_hud`.
 
 | Command | Description |
 |---------|-------------|
-| `!ch_test center <text>` | Send yourself a centre message the way any plugin does, then name what draws it: the layout `Messages.Center` picks, or the game — [Native Text Capture](Native-Text-Capture) |
+| `!ch_test center <text>` | Send yourself a centre message the way any plugin does, then name what draws it: the layout `Messages.Center` picks, or the game |
 | `!ch_test alert <text>` | The same for an alert and `Messages.Alert` |
 
 Without text, each sends a sample line in your language.

@@ -146,7 +146,7 @@ The game's own HUD messages, which plugins send with `SendCenter`, `SendAlert` a
 | `Alert` | `"game"` | Alerts |
 | `Notify` | `"game"` | Notifications |
 
-`"game"` leaves a kind to the game; `"hud_text"` and `"hud_alert"` draw it in CustomHUD's layouts instead, and `"hud_text_v2"` and `"hud_alert_v2"` in CS2's own store look — [Native Text Capture](Native-Text-Capture).
+`"game"` leaves a kind to the game; `"hud_text"` and `"hud_alert"` draw it in CustomHUD's layouts instead, and `"hud_text_v2"` and `"hud_alert_v2"` in CS2's own store look.
 
 ---
 
@@ -176,7 +176,7 @@ CustomHUD reads these but does not write them into `config.jsonc`. Add one to th
 | `MenuLayouts`, `MessageLayouts`, `PanelLayouts` | `{}` | Layouts of your own, by name — [Layouts](Layouts#your-own-layouts) |
 | `LayoutRoot` | `"panorama/layout/custom_game/customhud/"` | Folder a layout `File` without a `/` is read from |
 | `RendererId` | `"customhud.panorama"` | The renderer id `menus.jsonc` selects. Restart to apply |
-| `Messages.Chat`, `Messages.ChatEndOfRound`, `Messages.Console` | `"game"` | More kinds of message — [Kinds](Native-Text-Capture#kinds) |
+| `Messages.Chat`, `Messages.ChatEndOfRound`, `Messages.Console` | `"game"` | More kinds of message |
 
 ---
 
