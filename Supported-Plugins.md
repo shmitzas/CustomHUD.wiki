@@ -45,7 +45,7 @@ A section's tile shows its art, how many items it holds, what its cheapest item 
 
 ![A MapChooser map vote in mouse mode: six map screenshots, each with its vote count](mapchooser.webp)
 
-Map votes over each map's screenshot, with a tally that moves as votes land. MapChooser's map menu becomes the sidebar, holding voting, nominating and the admin pages. Stock maps show their screenshot; any other map shows its prefix, such as `AWP`.
+Map votes over each map's screenshot, with a tally that moves as votes land. MapChooser's map menu becomes the sidebar, holding voting, nominating and the admin pages. A map shows its screenshot when the [Workshop addon](Installation#requirements) has one, and otherwise its prefix, such as `AWP`.
 
 The map cycle lists the maps in order, marking the one on now and the one up next. Each row has **▲** and **▼** to move its map and a bin to remove it, which asks first.
 

@@ -161,6 +161,8 @@ In a layout with a `Spot` profile — the WeaponSkins locker — a header entry 
 
 Pictures draw in the lists, the page layout and the WeaponSkins lockers; the classic layouts have no picture slot. Sticker art draws only in WeaponSkins' layouts, and `map/` and `rank/` keys not in the WeaponSkins lockers.
 
+A key the Workshop addon has no picture for draws nothing. In the lists, an entry that sends `mark=` or `avatar` with its `image=` draws the mark under the picture, so the mark stands in where the picture is missing. In the page layout's `list` view the mark draws under the picture too, but part of it shows beside a picture narrower than its slot.
+
 ---
 
 ## What CustomHUD changes in a menu
