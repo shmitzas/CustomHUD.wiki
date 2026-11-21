@@ -154,14 +154,15 @@ In a layout with a `Spot` profile — the WeaponSkins locker — a header entry 
 | Key | Picture |
 |-----|---------|
 | A CS2 econ path, such as `default_generated/weapon_ak47_cu_ak47_asiimov_light` | That item's art |
-| `map/<map>` | A stock map's screenshot, such as `map/de_mirage` |
+| `map/<map>` | A stock map's screenshot, such as `map/de_mirage`, or a picture from your own addon — [Map Pictures](Map-Pictures) |
+| `map/<Workshop id>` | A workshop map's picture from your own addon, such as `map/3070923343` — [Map Pictures](Map-Pictures) |
 | `rank/skillgroup<N>` | The Competitive emblem, `0`–`18`, or an icon `26283401`–`26283500` from Ranks' example icon addon |
 | `rank/wingman<N>` | The Wingman emblem, `0`–`18` |
 | `rank/level<N>` | A level badge, `1`–`10` |
 
 Pictures draw in the lists, the page layout and the WeaponSkins lockers; the classic layouts have no picture slot. Sticker art draws only in WeaponSkins' layouts, and `map/` and `rank/` keys not in the WeaponSkins lockers.
 
-A key the Workshop addon has no picture for draws nothing. In the lists, an entry that sends `mark=` or `avatar` with its `image=` draws the mark under the picture, so the mark stands in where the picture is missing. In the page layout's `list` view the mark draws under the picture too, but part of it shows beside a picture narrower than its slot.
+A key with no picture in the Workshop addon or yours draws nothing. In the lists, an entry that sends `mark=` or `avatar` with its `image=` draws the mark under the picture, so the mark stands in where the picture is missing. In the page layout's `list` view the mark draws under the picture too, but part of it shows beside a picture narrower than its slot.
 
 ---
 

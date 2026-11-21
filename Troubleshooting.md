@@ -63,6 +63,7 @@ CustomHUD's console lines start with `[CustomHUD]`. Warnings and errors always p
 | A supported plugin is missing from the `Drawing <Plugin>'s menus from its API.` lines at start | The plugin is not installed, or failed to load | Check its own startup errors |
 | WeaponSkins has no weapon-category tabs or pins | WeaponSkins older than 0.9.0 | Update it |
 | Ranks' `Custom` rank icons show only a colour | The icon numbers are outside `0`–`18` and `26283401`–`26283500` | Expected — [Ranks](Supported-Plugins#ranks) |
+| A map shows its prefix though your addon has its picture | The picture's name is not the map's `Id` (its `Name` without one), lower-case and without `ws:`, or `server_maps.vcss` was not made, compiled and published again after you added it | Rename it if its name differs, then make, compile and publish the stylesheet again — [Map Pictures](Map-Pictures#2-make-the-stylesheet) |
 | The server hitches as VIP pages change | VIPCore older than 1.3.1 reads its whole config on every group and perk lookup | Update VIPCore. With [`DetailedLogging`](Configuration#customhud), each `applied` line's `build=` is the page's own time |
 
 ---

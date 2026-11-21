@@ -46,6 +46,7 @@ One renderer for every plugin's menus.
 | **[Supported Plugins](Supported-Plugins)** | The designed pages, and their views |
 | **[Layouts](Layouts)** | Which layout draws each menu |
 | **[Layout Variations](Layout-Variations)** | Your own look for a shipped layout, step by step |
+| **[Map Pictures](Map-Pictures)** | Pictures for your workshop and custom maps, in an addon of your own |
 | **[Translations](Translations)** | Languages, and the line naming each plugin over its menus |
 
 ---
