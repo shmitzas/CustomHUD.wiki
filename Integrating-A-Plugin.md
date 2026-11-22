@@ -44,9 +44,9 @@ Copy the plugin's contract assembly into `lib/`, and reference it in `CustomHUD.
 | `src/Config/LockerProfiles.cs` | Its page profile: eyebrow, a view per menu id, sidebar icons | `Shop()` |
 | `src/Config/BuiltInLayouts.cs` | That profile, in `PageLockers` | `["ShopCore"] = Pages(Named(LockerProfiles.Shop(), name))` |
 | `src/Config/ListProfiles.cs` | Its keyboard list, in `Plugins()` | `["ShopCore"] = Keys("shop")` |
-| `src/Config/MenuChoices.cs` | A property with its default layouts, and its case in `For` | `ShopCore = MenuChoice.Locker()` |
+| `src/Config/MenuChoices.cs` | A `PluginMenuChoice` property with its default layouts, and its case in `For` | `ShopCore = PluginMenuChoice.Locker()` |
 
-The new `Menus` entry appears in every server's `config.jsonc` at its next start.
+The new `Menus` entry appears in every server's `config.jsonc` at its next start, with its `LayoutDefaultNavMode` and `AllowPreferenceOverride`.
 
 ---
 

@@ -5,7 +5,7 @@
 | Drop-in renderer | Every `Core.Menu` menu on the server drawn as a CS2-styled Panorama HUD, with no change to any plugin — [Installation](Installation) |
 | Designed pages | WeaponSkins, ShopCore, MapChooser, Ranks, VIPCore, Admins and MixScrims, with prices, votes, ranks and item art from each plugin — [Supported Plugins](Supported-Plugins) |
 | The list | Every other plugin's menus, with switches, sliders, selectors and the keys that work on the focused row — [Supported Plugins](Supported-Plugins#every-other-plugin) |
-| Four navigation modes | `buttons`, `wasd`, `numbers` or `mouse`, chosen by each player with `!setnav` — [Navigation](Navigation) |
+| Four navigation modes | `buttons`, `wasd`, `numbers` or `mouse`, chosen by each player with `!setnav`, and a mode of their own for a supported plugin's menus if you set one — [Navigation](Navigation) |
 | Menu scale | Each player resizes menus with `!hudscale` — [Navigation](Navigation#scale) |
 | Remembered choices | Mode and scale kept across restarts with the Cookies plugin — [Navigation](Navigation#remembering-choices) |
 | Views | Another design for any designed page — [Supported Plugins](Supported-Plugins#views) |

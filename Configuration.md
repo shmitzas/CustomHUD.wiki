@@ -34,31 +34,59 @@
     "Menus": {
       "WeaponSkins": {
         "Mouse": "menu_skins_mouse_v2",
-        "Keyboard": "menu_list_skins_v2"
+        "Keyboard": "menu_list_skins_v2",
+        // Mode this plugin's menus open in: 0 = the starting mode MenuConfig sets, 1 = wasd, 2 = buttons, 3 = numbers, 4 = mouse.
+        "LayoutDefaultNavMode": 0,
+        // true = a player's !setnav choice wins over LayoutDefaultNavMode, false = this plugin's menus ignore it.
+        "AllowPreferenceOverride": true
       },
       "ShopCore": {
         "Mouse": "menu_locker_v2",
-        "Keyboard": "menu_list_v2"
+        "Keyboard": "menu_list_v2",
+        // Mode this plugin's menus open in: 0 = the starting mode MenuConfig sets, 1 = wasd, 2 = buttons, 3 = numbers, 4 = mouse.
+        "LayoutDefaultNavMode": 0,
+        // true = a player's !setnav choice wins over LayoutDefaultNavMode, false = this plugin's menus ignore it.
+        "AllowPreferenceOverride": true
       },
       "MapChooser": {
         "Mouse": "menu_locker_v2",
-        "Keyboard": "menu_list_v2"
+        "Keyboard": "menu_list_v2",
+        // Mode this plugin's menus open in: 0 = the starting mode MenuConfig sets, 1 = wasd, 2 = buttons, 3 = numbers, 4 = mouse.
+        "LayoutDefaultNavMode": 0,
+        // true = a player's !setnav choice wins over LayoutDefaultNavMode, false = this plugin's menus ignore it.
+        "AllowPreferenceOverride": true
       },
       "Ranks": {
         "Mouse": "menu_locker_v2",
-        "Keyboard": "menu_list_v2"
+        "Keyboard": "menu_list_v2",
+        // Mode this plugin's menus open in: 0 = the starting mode MenuConfig sets, 1 = wasd, 2 = buttons, 3 = numbers, 4 = mouse.
+        "LayoutDefaultNavMode": 0,
+        // true = a player's !setnav choice wins over LayoutDefaultNavMode, false = this plugin's menus ignore it.
+        "AllowPreferenceOverride": true
       },
       "VIPCore": {
         "Mouse": "menu_locker_v2",
-        "Keyboard": "menu_list_v2"
+        "Keyboard": "menu_list_v2",
+        // Mode this plugin's menus open in: 0 = the starting mode MenuConfig sets, 1 = wasd, 2 = buttons, 3 = numbers, 4 = mouse.
+        "LayoutDefaultNavMode": 0,
+        // true = a player's !setnav choice wins over LayoutDefaultNavMode, false = this plugin's menus ignore it.
+        "AllowPreferenceOverride": true
       },
       "Admins": {
         "Mouse": "menu_locker_v2",
-        "Keyboard": "menu_list_v2"
+        "Keyboard": "menu_list_v2",
+        // Mode this plugin's menus open in: 0 = the starting mode MenuConfig sets, 1 = wasd, 2 = buttons, 3 = numbers, 4 = mouse.
+        "LayoutDefaultNavMode": 0,
+        // true = a player's !setnav choice wins over LayoutDefaultNavMode, false = this plugin's menus ignore it.
+        "AllowPreferenceOverride": true
       },
       "MixScrims": {
         "Mouse": "menu_locker_v2",
-        "Keyboard": "menu_list_v2"
+        "Keyboard": "menu_list_v2",
+        // Mode this plugin's menus open in: 0 = the starting mode MenuConfig sets, 1 = wasd, 2 = buttons, 3 = numbers, 4 = mouse.
+        "LayoutDefaultNavMode": 0,
+        // true = a player's !setnav choice wins over LayoutDefaultNavMode, false = this plugin's menus ignore it.
+        "AllowPreferenceOverride": true
       },
       // Every other plugin.
       "Other": {
@@ -94,7 +122,7 @@
 | `MenuConfig` | `"swiftlys2"` | Where the starting mode and the page size come from: `"swiftlys2"` SwiftlyS2's `menus.jsonc`, `"customhud"` the next two settings — [Navigation](Navigation#starting-mode) |
 | `DefaultNavMode` | `"buttons"` | Mode players start in until they run `!setnav`: `buttons`, `wasd`, `numbers` or `mouse`. With `"MenuConfig": "customhud"` only |
 | `MaxVisibleLines` | `5` | Lines on one page of a keyboard menu, `1`–`32`. With `"MenuConfig": "customhud"` only — [Pages](Navigation#pages) |
-| `Menus` | Per plugin | The layout each plugin's menus draw in — [Menus](#menus) |
+| `Menus` | Per plugin | The layout each plugin's menus draw in, and the mode a supported plugin's open in — [Menus](#menus) |
 | `Messages` | `"game"` for each kind | The game's own HUD messages in CustomHUD's layouts — [Messages](#messages) |
 | `Panels` | Each panel's own | The layout each panel draws in — [Panels](#panels) |
 | `DetailedLogging` | `false` | Log every frame drawn, with its menu id, layout and the game-thread time each step took, every captured message, and every mouse click with the branch it took or why it was dropped |
@@ -114,6 +142,15 @@ The layout each plugin's menus draw in: `Mouse` for players in `mouse` mode, `Ke
 - `Ranks` covers Ranks_WeaponStats, Ranks_CustomCombos and Ranks_Prestige too.
 - A name that is no layout for that plugin and mode, such as a `Keyboard` of `"menu_locker_v2"`, draws the plugin's default and logs a warning.
 - Every layout, and which plugins and modes it serves: [Layouts](Layouts).
+
+Each supported plugin's entry, though not `Other`'s, also sets the mode its menus open in:
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `LayoutDefaultNavMode` | `0` | `0` the starting mode, as every other menu — [Starting mode](Navigation#starting-mode); `1` `wasd`, `2` `buttons`, `3` `numbers`, `4` `mouse`. Another number logs a warning and counts as `0` |
+| `AllowPreferenceOverride` | `true` | `true`: a player's `!setnav` choice wins over `LayoutDefaultNavMode`. `false`: this plugin's menus ignore it |
+
+How the two combine: [A plugin's own mode](Navigation#a-plugins-own-mode).
 
 ### Example
 

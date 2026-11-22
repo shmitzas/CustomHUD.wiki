@@ -44,6 +44,7 @@ CustomHUD's console lines start with `[CustomHUD]`. Warnings and errors always p
 | Choices forgotten with Cookies installed; log: `Cookies is loaded but its contract assembly is unavailable; restart the server.` | Cookies was added while the server ran | Restart the server |
 | Choices last only until the player reconnects | The player has no SteamID, as on a LAN server | Expected |
 | Number keys do nothing | The player is not in `numbers` mode, or the keys are unbound | `!setnav numbers`, then paste the bind line it prints into the console — [Commands](Commands#numbers-mode) |
+| One plugin's menus open in another mode than the rest, or ignore `!setnav` | Its `LayoutDefaultNavMode` in `Menus` is `1`–`4`, or its `AllowPreferenceOverride` is `false`. The console lists such plugins at start: `These plugins' menus open as Menus in config.jsonc sets: …` | Expected. `0` and `true` make it follow the rest — [A plugin's own mode](Navigation#a-plugins-own-mode) |
 | **Tab** does not close the menu, or **E** does not select | `mouse` and `numbers` modes ignore the keys `menus.jsonc` binds — [Modes](Navigation#modes) | Click `×` or `<`, or press **9**; select by clicking or by number |
 | A menu cannot be closed | Its plugin removed the close key, as MixScrims' picks do | Expected |
 | No menu sounds | Mouse and numbers input plays none, nor do **W**, **S** and **R** in `wasd` mode | Expected |

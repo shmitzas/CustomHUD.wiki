@@ -11,13 +11,13 @@ Chat: `!setnav` (or `/setnav`). Console: `sw_setnav`. Command names are fixed, a
 | `!setnav <mode>` | Choose how you move through menus: `wasd`, `buttons`, `numbers` or `mouse`. Without a mode, shows yours — [Navigation](Navigation#modes) |
 | `!hudscale <percent>` | Resize your menus, snapped to the nearest step: `80`, `90`, `100`, `110`, `125` or `150`. Without a number, lists the steps — [Navigation](Navigation#scale) |
 
-Both apply to every menu you open, whatever the plugin or `menus.jsonc` chose.
+Both apply to every menu you open, whatever the plugin or `menus.jsonc` chose. A server can still keep a supported plugin's menus in a mode of their own, and `!setnav` then names those plugins — [A plugin's own mode](Navigation#a-plugins-own-mode).
 
 ---
 
 ## Numbers mode
 
-These act only for players in `numbers` mode, on menus CustomHUD draws.
+These act on a menu CustomHUD draws in `numbers` mode: the player's own, or the mode its plugin sets — [A plugin's own mode](Navigation#a-plugins-own-mode).
 
 | Command | Console | Description |
 |---------|---------|-------------|

@@ -47,6 +47,38 @@ SwiftlyS2 itself ignores `wasd`, `numbers` and `mouse` in `menus.jsonc`. The con
 
 Players who have never run `!setnav` start in mouse mode, whatever `menus.jsonc` sets. The console confirms it: `[CustomHUD] Players who have not run !setnav navigate in mouse mode, and menu pages hold up to 5 lines ("MenuConfig": "customhud" in config.jsonc).`
 
+### A plugin's own mode
+
+Each supported plugin's entry in [`Menus`](Configuration#menus) can open its menus in a mode of their own:
+
+| `AllowPreferenceOverride` | Player who ran `!setnav` | Player who has not |
+|---------------------------|--------------------------|--------------------|
+| `true`, the default | Their choice | `LayoutDefaultNavMode` |
+| `false` | `LayoutDefaultNavMode` | `LayoutDefaultNavMode` |
+
+`LayoutDefaultNavMode` `0`, the default, is the starting mode above; `1` is `wasd`, `2` `buttons`, `3` `numbers` and `4` `mouse`. `Other` has neither setting, so every other plugin's menus follow the player and the starting mode.
+
+```jsonc
+{
+  "CustomHUD": {
+    "Menus": {
+      "WeaponSkins": {
+        "LayoutDefaultNavMode": 4
+      },
+      "Admins": {
+        "LayoutDefaultNavMode": 2,
+        "AllowPreferenceOverride": false
+      }
+    }
+  }
+}
+```
+
+WeaponSkins' menus open in mouse mode until a player runs `!setnav`, and Admins' always in buttons mode. A player whose `!setnav` choice a plugin ignores is told which plugins keep their own. The console lists these plugins at start and when you change one, and open menus switch at once: `[CustomHUD] These plugins' menus open as Menus in config.jsonc sets: WeaponSkins in mouse mode until a player runs !setnav; Admins in buttons mode, whatever !setnav chose.`
+
+- `Ranks` covers Ranks_WeaponStats, Ranks_CustomCombos and Ranks_Prestige too.
+- A plugin set to `3` needs the number keys bound, which only `!setnav numbers` offers. A player who never ran it picks with `!1`–`!9` in chat — [Commands](Commands#numbers-mode).
+
 ---
 
 ## Remembering choices
