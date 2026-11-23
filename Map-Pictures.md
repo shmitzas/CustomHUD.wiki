@@ -27,10 +27,12 @@ A map loaded by name gets a picture only when its name has a prefix and an under
 [Clone CustomHUD](Building#clone), then run [`generate-locker-art.ps1`](https://github.com/shmitzas/CustomHUD/blob/main/scripts/generate-locker-art.ps1) from its folder with PowerShell 7:
 
 ```bash
-pwsh -File scripts/generate-locker-art.ps1 -Server -Pictures C:\myserver_maps\panorama\images\custom_game\customhud\maps -Output C:\myserver_maps\panorama\styles\custom_game\customhud\server_maps.vcss
+pwsh -File scripts/generate-locker-art.ps1 -Server -Pictures C:\myserver_maps\panorama\images\custom_game\customhud\maps -Output C:\myserver_maps\panorama\styles\custom_game\customhud\server_maps_custom.vcss
 ```
 
-It writes `server_maps.vcss`. A picture named any other way, any file that is not a PNG, and any subfolder stop it, naming the file or folder. Run it again whenever you add, rename or remove a picture.
+It writes `server_maps_custom.vcss`, which takes the place of the empty file of that name in CustomHUD's addon. A picture named any other way, any file that is not a PNG, and any subfolder stop it, naming the file or folder. Run it again whenever you add, rename or remove a picture.
+
+An addon made for CustomHUD v1.1.0 ships `server_maps.vcss` instead. Rename it to `server_maps_custom.vcss`, otherwise it would overwrite CustomHUD's own sheet, and delete the old `server_maps.vcss` and `server_maps.vcss_c` from your addon's folders before you publish again.
 
 ---
 
