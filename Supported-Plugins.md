@@ -27,6 +27,8 @@ CustomHUD draws these plugins' menus as designed pages, reading prices, votes, r
 
 A skin locker in CS2's own store look: the sections in a sidebar, Weapon Skins' categories as a mosaic of your own finishes with how many guns each holds and how many wear a finish, a tile per item with its art and rarity, and the finish a weapon wears or the agent you play in a spotlight over the list. Its **Properties** button opens the item's settings: for a weapon, an inspect card for name tag, wear, seed and StatTrak™, with its sticker and charm slots as tiles that open each slot. The item you have on is marked green.
 
+From WeaponSkins 0.11.0, a spectator's `!ws` first asks which side's skins to set up, as two team cards like MixScrims' side choice; the locker then shows that side's loadout. Options WeaponSkins hides with `HideWhenDisabled` leave the sidebar, the card and the list.
+
 ---
 
 ## ShopCore
@@ -113,7 +115,7 @@ The end-of-map vote draws as poll rows, and the shop's item list as a price list
 
 | Plugin | Views |
 |--------|-------|
-| WeaponSkins | `ws-categories`, `ws-agents`, `ws-knives`, `ws-gloves` |
+| WeaponSkins | `ws-categories`, `ws-agents`, `ws-knives`, `ws-gloves`; `mix-sides` for the side picker |
 | ShopCore | `shop-categories`, `shop-grid`, `shop-list`, `shop-product`, `shop-inventory` |
 | MapChooser | `maps-board`, `maps-rows`, `maps-pool`, `maps-rtv`, `maps-cycle` |
 | Ranks | `ranks-rank`, `ranks-stats`, `ranks-weapons`, `ranks-board`, `ranks-settings` |

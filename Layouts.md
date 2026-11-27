@@ -22,6 +22,8 @@ A layout is the Panorama file a menu, message or panel draws in. `config.jsonc` 
 
 A layout named for a mode or a plugin the table does not list draws the plugin's default instead, and logs a warning.
 
+- WeaponSkins' side picker, which `!ws` opens for a spectator, draws in `menu_locker_v2`, or in `menu_locker` beside `menu_skins_mouse`.
+
 ---
 
 ## Designs

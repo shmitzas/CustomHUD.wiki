@@ -31,7 +31,7 @@ Only the chat replies take SwiftlyS2 colour tags such as `[green]`. Everything e
 The line naming a menu's plugin: the band over the title in the `_v2` layouts, gold over it in the first designs. In a submenu it is the top menu's title; on a top menu, CustomHUD shows the first of these that exists:
 
 1. `customhud.eyebrow.<plugin>`, where `<plugin>` is the first part of the menu's id: `weaponskins` for `weaponskins.main`.
-2. The supported plugins' own lines: `customhud.eyebrow.shop`, `maps`, `ranks`, `vip`, `admins` and `mix`.
+2. The supported plugins' own lines: `customhud.eyebrow.shop`, `maps`, `ranks`, `vip`, `admins`, `mix` and `skins` (WeaponSkins' side picker).
 3. `customhud.eyebrow.default`.
 
 `""` shows no line, and colour tags are dropped. A key added to `en.jsonc` alone reaches every language. `DetailedLogging` logs each menu's id: `[CustomHUD] applied slot=3 menu=weaponskins.main …`.

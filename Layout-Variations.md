@@ -88,7 +88,7 @@ CS2 loads only compiled `_c` files. Create an addon in CS2 Workshop Tools, such 
 
 Every other plugin's keyboard menus draw in your copy, each with the rows, names and art `menu_list_v2` would give them. Set a plugin's own entry in `Menus` for its menus.
 
-- `Base` names the shipped layout you copied. Your copy then serves the same players and plugins it does: a copy of `menu_locker_v2` draws each supported plugin's pages in its own way.
+- `Base` names the shipped layout you copied. Your copy then serves the same players and plugins it does: a copy of `menu_locker_v2` draws each supported plugin's pages in its own way. A copy of `menu_skins_mouse_v2` leaves WeaponSkins' side picker in `menu_locker_v2`, where the shipped layout draws it.
 - With `Base`, the entry's other fields are ignored. One without a `File` is logged at start.
 
 ### Messages and panels
